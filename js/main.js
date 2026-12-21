@@ -11,7 +11,7 @@ const CONFIG = {
   },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
-    hero: "ggpAV-8u3R0",          // vídeo principal, na hero
+    hero: "fqAIEYlnPT4",          // vídeo principal, na hero (começa sozinho, sem som)
     comoFunciona: "mL0Tfs-wlow",  // antigo vídeo da hero (sem uso no momento)
     afterMovie: "5o5UPxLktFs"
   }

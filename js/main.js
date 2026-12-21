@@ -1,0 +1,127 @@
+/* =========================================================
+   Workshop do Mogno Africano — comportamento da LP
+   Sem dependências. Tudo que muda de evento para evento fica em CONFIG.
+   ========================================================= */
+const CONFIG = {
+  // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
+  links: {
+    checkout:  { url: "", fallback: "#inscricao" },   // plataforma de pagamento do ingresso
+    simulacao: { url: "", fallback: "#inscricao" },   // página/ferramenta de simulação
+    contato:   { url: "mailto:contato@ibflorestas.org.br", fallback: "#duvidas" } // ou link do WhatsApp
+  },
+  // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
+  videos: {
+    comoFunciona: "",
+    afterMovie: ""
+  }
+};
+
+(() => {
+  "use strict";
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Ano no rodapé ---------- */
+  $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
+
+  /* ---------- Links configuráveis ---------- */
+  $$("[data-link]").forEach(a => {
+    const cfg = CONFIG.links[a.dataset.link];
+    if (!cfg) return;
+    if (cfg.url) {
+      a.href = cfg.url;
+      if (/^https?:/.test(cfg.url)) { a.target = "_blank"; a.rel = "noopener"; }
+    } else {
+      a.href = cfg.fallback;
+    }
+  });
+
+  /* ---------- Vídeos do YouTube: carregam só no clique ---------- */
+  $$("[data-video]").forEach(box => {
+    const id = CONFIG.videos[box.dataset.video];
+    if (!id) return;                      // sem ID: fica o placeholder
+    box.classList.add("has-video");
+    const poster = document.createElement("img");
+    poster.className = "video__poster";
+    poster.alt = "";
+    poster.loading = "lazy";
+    poster.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    box.prepend(poster);
+    $(".video__play", box).addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = $(".video__play", box).getAttribute("aria-label").replace(/^Assistir ao (vídeo )?/, "");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
+  });
+
+  /* ---------- Abas do FAQ ---------- */
+  const tabs = $$('[role="tab"]');
+  const select = tab => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
+
+  /* ---------- Cabeçalho, barra de progresso, CTA fixo e menu ativo ---------- */
+  const header = $(".site-header");
+  const bar = $(".progress span");
+  const sticky = $(".sticky-cta");
+  const hero = $(".hero");
+  const tickets = $("#inscricao");
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle("is-scrolled", y > 8);
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    if (sticky) {
+      const pastHero = hero.getBoundingClientRect().bottom < 0;
+      const r = tickets.getBoundingClientRect();
+      const onTickets = r.top < innerHeight && r.bottom > 0;
+      const on = pastHero && !onTickets;
+      sticky.classList.toggle("is-on", on);
+      sticky.setAttribute("aria-hidden", !on);
+      $("a", sticky).tabIndex = on ? 0 : -1;
+    }
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  const navLinks = $$(".topnav a");
+  if ("IntersectionObserver" in window && navLinks.length) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === `#${e.target.id}`));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
+  }
+
+  /* ---------- Entradas suaves ---------- */
+  const reveals = $$(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(el => el.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    reveals.forEach(el => io.observe(el));
+  }
+})();

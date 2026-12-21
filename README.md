@@ -27,6 +27,10 @@ Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, What
 - [ ] Ao transferir o domínio: trocar o endereço da `og:image` no `index.html`
 - [ ] Texto da política de privacidade (`politica-de-privacidade.html`)
 
+## Cache dos navegadores
+
+O `index.html` chama `css/styles.css?v=…` e `js/main.js?v=…`. A cada mudança no CSS ou no JS, troque esse número (data e hora servem) para o navegador baixar a versão nova.
+
 ## Publicação (GitHub Pages)
 
 1. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.

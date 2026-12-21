@@ -5,7 +5,7 @@
 const CONFIG = {
   // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
   links: {
-    checkout:  { url: "", fallback: "#inscricao", sameTab: true },  // Lastlink: link do checkout do ingresso
+    checkout:  { url: "", sameTab: true },  // Lastlink: link do checkout. Vazio = botões de compra inativos
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
     contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
@@ -27,9 +27,23 @@ const CONFIG = {
   $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 
   /* ---------- Links configuráveis ---------- */
+  // Sem link da Lastlink: botões de compra ficam inativos (visíveis, sem clique)
+  if (!CONFIG.links.checkout.url) {
+    $$('[data-link="checkout"]').forEach(a => {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.setAttribute("role", "link");
+      a.classList.add("is-disabled");
+      a.title = "Link de pagamento em breve";
+    });
+    $$("[data-checkout-note]").forEach(p => (p.textContent = "Link de pagamento em breve"));
+    document.querySelector(".sticky-cta")?.remove();   // barra fixa do celular só faz sentido com o link
+    document.body.classList.add("sem-checkout");
+  }
+
   $$("[data-link]").forEach(a => {
     const cfg = CONFIG.links[a.dataset.link];
-    if (!cfg) return;
+    if (!cfg || a.classList.contains("is-disabled")) return;
     if (cfg.url) {
       a.href = cfg.url;
       if (/^https?:/.test(cfg.url) && !cfg.sameTab) { a.target = "_blank"; a.rel = "noopener"; }

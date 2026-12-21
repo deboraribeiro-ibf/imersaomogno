@@ -91,6 +91,7 @@ strong,b{font-weight:700}
 .btn--outline{background:transparent;border-color:var(--navy);color:var(--navy)}
 .btn--outline:hover{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none}
 .btn--sm{min-height:40px;padding:8px 16px;font-size:.85rem}
+.btn.is-disabled{opacity:.45;cursor:not-allowed;pointer-events:none;box-shadow:none;transform:none}
 .btn--block{width:100%}
 
 /* ---------- Cabeçalho ---------- */
@@ -401,7 +402,7 @@ strong,b{font-weight:700}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .3s ease}
 .sticky-cta.is-on{transform:none}
 @media (min-width:860px){.sticky-cta{display:none}}
-@media (max-width:859px){.site-footer{padding-bottom:110px}}
+@media (max-width:859px){.site-footer{padding-bottom:110px}.sem-checkout .site-footer{padding-bottom:36px}}
 
 /* ---------- Páginas legais ---------- */
 .legal-page{padding-block:var(--sec-y);min-height:70vh}

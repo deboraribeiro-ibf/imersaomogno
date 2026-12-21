@@ -13,7 +13,11 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Workshop do Mogno Africano · Imersão IBF">
   <meta property="og:description" content="Patrimônio que cresce enquanto você vive. 06 de março de 2027, Alphaville, Barueri (SP).">
-  <!-- <meta property="og:image" content="https://DOMINIO-FINAL/assets/img/og.jpg"> -->
+  <!-- Trocar pelo endereço absoluto quando o domínio for transferido: https://workshopmognoafricano.org.br/assets/img/og.jpg -->
+  <meta property="og:image" content="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +51,7 @@
 <header class="site-header on-dark">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Workshop do Mogno Africano, início">
-      <!-- Trocar pelo logo oficial: <img class="logo__img" src="assets/img/logo-workshop.svg" alt="Workshop do Mogno Africano"> -->
-      <span>Workshop do</span><span>Mogno Africano</span>
+      <picture><source srcset="assets/img/logo-workshop.webp" type="image/webp"><img class="logo__img" src="assets/img/logo-workshop.png" alt="" width="420" height="132"></picture>
     </a>
     <nav class="topnav" aria-label="Seções da página">
       <a href="#sobre">Sobre</a>
@@ -71,7 +74,8 @@
     <source srcset="assets/img/hero-1600.webp" type="image/webp">
     <img src="assets/img/hero-1600.jpg" alt="" fetchpriority="high">
   </picture> -->
-  <div class="wrap">
+  <div class="wrap hero__grid">
+   <div class="hero__text">
     <span class="eyebrow">Imersão do investimento em Mogno Africano</span>
     <h1 id="hero-title">Patrimônio que cresce enquanto você vive.</h1>
     <p class="hero__lead">Um dia exclusivo para investidores conhecerem, de perto, como funciona o investimento em florestas de Mogno Africano com o IBF.</p>
@@ -85,6 +89,11 @@
       <a class="btn btn--ghost" href="#como-funciona">Ver como funciona</a>
     </div>
     <p class="hero__note">Vagas limitadas · parcele em até 3x sem juros</p>
+   </div>
+   <picture class="hero__mark">
+     <source srcset="assets/img/marca-imersao.webp" type="image/webp">
+     <img src="assets/img/marca-imersao.png" alt="Imersão do Investimento em Mogno Africano" width="1178" height="338">
+   </picture>
   </div>
   <!-- <p class="hero__credit">Foto: viveiro da floresta</p> -->
 </section>
@@ -483,7 +492,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="logo" href="#topo"><span>Workshop do</span><span>Mogno Africano</span></a>
+        <a class="logo" href="#topo" aria-label="Workshop do Mogno Africano, voltar ao topo"><picture><source srcset="assets/img/logo-workshop.webp" type="image/webp"><img class="logo__img" src="assets/img/logo-workshop.png" alt="" width="420" height="132"></picture></a>
         <p>Realização Instituto Brasileiro de Florestas</p>
       </div>
       <div>

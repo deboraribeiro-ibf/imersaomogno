@@ -96,7 +96,8 @@ strong,b{font-weight:700}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:var(--header-h)}
 .logo{display:inline-flex;flex-direction:column;text-decoration:none;font:700 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .logo span:last-child{border-top:1.5px solid rgba(255,255,255,.85);padding-top:2px;margin-top:2px}
-.logo__img{display:block;height:40px;width:auto}
+.logo__img{display:block;height:38px;width:auto}
+.site-footer .logo__img{height:46px}
 .topnav{display:none;margin-left:auto;gap:2px;align-items:center}
 .topnav a{padding:8px 12px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.85);text-decoration:none;border-radius:999px;transition:color .2s ease, background-color .2s ease}
 .topnav a:hover,.topnav a.is-current{color:#fff;background:rgba(255,255,255,.08)}
@@ -118,6 +119,13 @@ strong,b{font-weight:700}
 .chip .icon{width:15px;height:15px}
 .hero__ctas{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 .hero__note{margin-top:14px;font-size:.82rem;color:rgba(255,255,255,.7)}
+.hero__grid{display:grid;gap:40px;align-items:center}
+.hero__mark{display:none}
+.hero__mark img{width:100%;height:auto}
+@media (min-width:1024px){
+  .hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(48px, 6vw, 96px)}
+  .hero__mark{display:block;padding-left:clamp(24px, 3vw, 48px);border-left:1px solid rgba(255,255,255,.14)}
+}
 .hero__credit{position:absolute;right:var(--gutter);bottom:14px;font-size:.7rem;color:rgba(255,255,255,.55)}
 @media (max-width:559px){.hero__ctas .btn{width:100%}}
 

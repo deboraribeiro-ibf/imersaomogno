@@ -70,11 +70,6 @@
 
 <!-- ============ Hero ============ -->
 <section class="hero on-dark" id="topo" aria-labelledby="hero-title">
-  <picture class="hero__bg">
-    <source media="(max-width: 767px)" srcset="assets/img/hero-folhas-960.webp" type="image/webp">
-    <source srcset="assets/img/hero-folhas-1920.webp" type="image/webp">
-    <img src="assets/img/hero-folhas-1920.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-  </picture>
   <div class="wrap hero__grid">
    <div class="hero__text">
     <span class="eyebrow">Imersão do investimento em Mogno Africano</span>
@@ -91,10 +86,12 @@
     </div>
     <p class="hero__note">Vagas limitadas · parcele em até 3x sem juros</p>
    </div>
-   <picture class="hero__mark">
-     <source srcset="assets/img/marca-imersao.webp" type="image/webp">
-     <img src="assets/img/marca-imersao.png" alt="Imersão do Investimento em Mogno Africano" width="1178" height="338">
-   </picture>
+   <div class="hero__media">
+     <div class="video" data-video="comoFunciona">
+       <div class="ph ph--dark"><span class="ph__label">Vídeo: Como funciona o reflorestamento do IBF</span></div>
+       <button class="video__play" type="button" aria-label="Assistir ao vídeo Como funciona o reflorestamento do IBF"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+     </div>
+   </div>
   </div>
   <!-- <p class="hero__credit">Foto: viveiro da floresta</p> -->
 </section>
@@ -116,8 +113,8 @@
   <div class="wrap split">
     <div class="split__media reveal">
       <picture>
-        <source srcset="assets/img/imersao-palestra.webp" type="image/webp">
-        <img src="assets/img/imersao-palestra.jpg" alt="Palestra técnica sobre o planejamento das linhas de plantio com GPS, em uma edição anterior" loading="lazy" width="1400" height="933">
+        <source srcset="assets/img/imersao-equipe.webp" type="image/webp">
+        <img src="assets/img/imersao-equipe.jpg" alt="Equipe do IBF reunida no auditório em uma edição anterior" loading="lazy" width="1400" height="933">
       </picture>
     </div>
     <div class="reveal" style="--i:1">
@@ -135,43 +132,8 @@
   </div>
 </section>
 
-<!-- ============ Galeria ============ -->
-<section class="section gallery" id="galeria" aria-labelledby="gal-title">
-  <div class="wrap gallery__head">
-    <div>
-      <span class="eyebrow">Por dentro do evento</span>
-      <h2 id="gal-title">Conteúdo técnico, gente do setor e a madeira de perto</h2>
-    </div>
-    <button class="gal__toggle" type="button" aria-pressed="false" aria-controls="gal-track"><span class="gal__toggle-txt">Pausar</span> galeria</button>
-  </div>
-  <div class="gal" data-gallery>
-    <ul class="gal__track" id="gal-track">
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/higino-palco-1800.webp" aria-label="Ampliar foto: Higino Aquino apresentando no palco para a plateia"><img src="assets/img/galeria/higino-palco-640.webp" alt="Higino Aquino apresentando no palco para a plateia" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/ukulele-1800.webp" aria-label="Ampliar foto: Ukulele feito de Mogno Africano"><img src="assets/img/galeria/ukulele-640.webp" alt="Ukulele feito de Mogno Africano" width="359" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/painel-1800.webp" aria-label="Ampliar foto: Painel com fundadores do IBF no palco do Workshop"><img src="assets/img/galeria/painel-640.webp" alt="Painel com fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/ukulele-janela-1800.webp" aria-label="Ampliar foto: Peças de Mogno Africano expostas junto à janela"><img src="assets/img/galeria/ukulele-janela-640.webp" alt="Peças de Mogno Africano expostas junto à janela" width="427" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/equipe-1800.webp" aria-label="Ampliar foto: Equipe do IBF reunida no auditório do Workshop"><img src="assets/img/galeria/equipe-640.webp" alt="Equipe do IBF reunida no auditório do Workshop" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/esferas-1800.webp" aria-label="Ampliar foto: Esferas torneadas em Mogno Africano com a marca do IBF"><img src="assets/img/galeria/esferas-640.webp" alt="Esferas torneadas em Mogno Africano com a marca do IBF" width="1140" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/fundadores-1800.webp" aria-label="Ampliar foto: Fundadores do IBF no palco do Workshop"><img src="assets/img/galeria/fundadores-640.webp" alt="Fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/esfera-1800.webp" aria-label="Ampliar foto: Esfera de Mogno Africano mostrando os anéis da madeira"><img src="assets/img/galeria/esfera-640.webp" alt="Esfera de Mogno Africano mostrando os anéis da madeira" width="359" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/kits-1800.webp" aria-label="Ampliar foto: Kits do participante com a marca do Workshop"><img src="assets/img/galeria/kits-640.webp" alt="Kits do participante com a marca do Workshop" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/album-1800.webp" aria-label="Ampliar foto: Álbum com fotos das florestas e da colheita do Mogno Africano"><img src="assets/img/galeria/album-640.webp" alt="Álbum com fotos das florestas e da colheita do Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/tabuas-1800.webp" aria-label="Ampliar foto: Tábuas e utensílios produzidos em Mogno Africano"><img src="assets/img/galeria/tabuas-640.webp" alt="Tábuas e utensílios produzidos em Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/higino-microfone-1800.webp" aria-label="Ampliar foto: Higino Aquino falando ao microfone"><img src="assets/img/galeria/higino-microfone-640.webp" alt="Higino Aquino falando ao microfone" width="960" height="640" loading="lazy" decoding="async"></button></li>
-        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/exposicao-1800.webp" aria-label="Ampliar foto: Exposição de produtos de Mogno Africano no espaço do evento"><img src="assets/img/galeria/exposicao-640.webp" alt="Exposição de produtos de Mogno Africano no espaço do evento" width="960" height="640" loading="lazy" decoding="async"></button></li>
-    </ul>
-  </div>
-  <dialog class="lightbox" aria-label="Foto ampliada">
-    <img class="lightbox__img" src="" alt="">
-    <button class="lightbox__close" type="button" aria-label="Fechar">×</button>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">‹</button>
-    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Próxima foto">›</button>
-  </dialog>
-</section>
-
 <!-- ============ Como funciona ============ -->
-<section class="section has-leaves section--dark on-dark" id="como-funciona" aria-labelledby="como-title">
-  <span class="leaves leaves--tr" aria-hidden="true"></span>
+<section class="section section--dark on-dark" id="como-funciona" aria-labelledby="como-title">
   <div class="wrap">
     <div class="how__head">
       <div>
@@ -186,12 +148,6 @@
       <li class="step reveal" style="--i:2"><span class="step__num">03</span><h3>Nós cuidamos de tudo</h3><p>Prestamos serviços em todas as etapas do empreendimento.</p></li>
       <li class="step reveal" style="--i:3"><span class="step__num">04</span><h3>Venda da madeira</h3><p>Ajudamos a promover a venda da madeira nobre no mercado.</p></li>
     </ol>
-    <div class="how__video reveal">
-      <div class="video" data-video="comoFunciona">
-        <div class="ph ph--dark"><span class="ph__label">Vídeo: Como funciona o reflorestamento do IBF</span></div>
-        <button class="video__play" type="button" aria-label="Assistir ao vídeo Como funciona o reflorestamento do IBF"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -219,8 +175,7 @@
 </section>
 
 <!-- ============ Programação ============ -->
-<section class="section has-leaves section--lavanda" id="programacao" aria-labelledby="prog-title">
-  <span class="leaves leaves--tr leaves--navy" aria-hidden="true"></span>
+<section class="section section--lavanda" id="programacao" aria-labelledby="prog-title">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Programação</span>
@@ -328,8 +283,7 @@
 </section>
 
 <!-- ============ Edições anteriores ============ -->
-<section class="section has-leaves section--dark on-dark" id="edicoes" aria-labelledby="ed-title">
-  <span class="leaves leaves--tl" aria-hidden="true"></span>
+<section class="section section--dark on-dark" id="edicoes" aria-labelledby="ed-title">
   <div class="wrap editions">
     <div class="reveal">
       <span class="eyebrow">+20 edições</span>
@@ -345,95 +299,42 @@
     </div>
   </div>
 
-  <div class="wrap eds" id="edicoes-anteriores">
-    <div class="eds__head">
-      <h3 class="eds__title">Edições anteriores</h3>
-      <div class="eds__nav">
-        <button class="eds__btn" type="button" data-dir="-1" aria-label="Edições mais recentes">←</button>
-        <button class="eds__btn" type="button" data-dir="1" aria-label="Edições mais antigas">→</button>
-      </div>
+  <div class="eds" id="edicoes-anteriores">
+    <div class="wrap eds__head">
+      <h3 class="eds__title">Momentos das edições anteriores</h3>
+      <button class="gal__toggle" type="button" aria-pressed="false" aria-controls="gal-track"><span class="gal__toggle-txt">Pausar</span> galeria</button>
     </div>
-    <ol class="eds__list" tabindex="0" aria-label="Edições anteriores, da mais recente para a mais antiga">
-        <li class="ed">
-          <span class="ed__num">20ª</span>
-          <span class="ed__date">16 mai 2026</span>
-          <p class="ed__txt">Edição comemorativa em Alphaville, com conteúdo técnico, jurídico, tributário e de negócios e os fundadores no palco.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/20a-edicao-do-workshop-do-mogno-africano-conhecimento-conexoes-e-o-futuro-do-setor-florestal/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 20ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">19ª</span>
-          <span class="ed__date">4 out 2025</span>
-          <p class="ed__txt">Do viveiro ao manejo no campo, com foco em diversificação de patrimônio.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/19o-workshop-do-mogno-africano-reune-especialistas-e-investidores/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 19ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">18ª</span>
-          <span class="ed__date">26 abr 2025</span>
-          <p class="ed__txt">Do cultivo à gestão integrada, com projeções para o mercado de madeira nobre.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/18-workshop-do-mogno-africano/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 18ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">17ª</span>
-          <span class="ed__date">19 out 2024</span>
-          <p class="ed__txt">A celebração de uma década de Workshop, com espaço para perguntas e networking.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/17o-workshop-do-mogno-africano/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 17ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">16ª</span>
-          <span class="ed__date">4 mai 2024</span>
-          <p class="ed__txt">Informação para decidir sobre um investimento florestal de longo prazo.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/workshop-do-mogno-africano-comemora-uma-decada-de-existencia/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 16ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">15ª</span>
-          <span class="ed__date">28 out 2023</span>
-          <p class="ed__txt">Investidores de todo o Brasil discutindo cultivo, manejo e mercado da madeira.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/15o-workshop-do-mogno-africano-reune-investidores-de-todo-o-brasil/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 15ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">14ª</span>
-          <span class="ed__date">6 mai 2023</span>
-          <p class="ed__txt">18 palestrantes em São Paulo, com equipes de Londrina e Curitiba.</p>
-          <a class="ed__link" href="https://ibflorestas.com.br/14o-workshop-do-mogno-africano/" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 14ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">10ª</span>
-          <span class="ed__date">mai 2019</span>
-          <p class="ed__txt">Debates, casos de sucesso e rodada de negócios.</p>
-          <a class="ed__link" href="https://www.ibflorestas.org.br/conteudo/workshop-mogno-africano" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 10ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">9ª</span>
-          <span class="ed__date">out 2018</span>
-          <p class="ed__txt">Seguro contra incêndio e aspectos jurídicos do empreendimento.</p>
-          <a class="ed__link" href="https://www.ibflorestas.org.br/conteudo/9-workshop-internacional-de-mogno-africano" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 9ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">8ª</span>
-          <span class="ed__date">27 abr 2018</span>
-          <p class="ed__txt">19 palestrantes e mais de 100 participantes.</p>
-          <a class="ed__link" href="https://www.ibflorestas.org.br/conteudo/workshop-de-mogno-africano" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 8ª</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">Extreme</span>
-          <span class="ed__date">Internacional</span>
-          <p class="ed__txt">Mais de 10 palestrantes do Brasil e do exterior e uma mesa-redonda.</p>
-          <a class="ed__link" href="https://www.ibflorestas.org.br/conteudo/workshop-internacional-de-mogno-africano-edicao-extreme" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição Extreme</span> →</a>
-        </li>
-        <li class="ed">
-          <span class="ed__num">6ª</span>
-          <span class="ed__date">7 abr 2017</span>
-          <p class="ed__txt">Certificação florestal, controle de formigas e comércio legal de madeira.</p>
-          <a class="ed__link" href="https://www.ibflorestas.org.br/conteudo/6-workshop-mogno-africano" target="_blank" rel="noopener">Ver como foi<span class="sr-only"> a edição 6ª</span> →</a>
-        </li>
-    </ol>
-    <a class="eds__more" href="https://ibflorestas.com.br/imersao-do-investimento-em-mogno-africano-12-anos-de-workshops-e-o-convite-para-a-21a-edicao/" target="_blank" rel="noopener">Leia a história completa: 12 anos de Workshops →</a>
+    <div class="gal" data-gallery>
+    <ul class="gal__track" id="gal-track">
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/higino-palco-1800.webp" aria-label="Ampliar foto: Higino Aquino apresentando no palco para a plateia"><img src="assets/img/galeria/higino-palco-640.webp" alt="Higino Aquino apresentando no palco para a plateia" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/ukulele-1800.webp" aria-label="Ampliar foto: Ukulele feito de Mogno Africano"><img src="assets/img/galeria/ukulele-640.webp" alt="Ukulele feito de Mogno Africano" width="359" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/painel-1800.webp" aria-label="Ampliar foto: Painel com fundadores do IBF no palco do Workshop"><img src="assets/img/galeria/painel-640.webp" alt="Painel com fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/ukulele-janela-1800.webp" aria-label="Ampliar foto: Peças de Mogno Africano expostas junto à janela"><img src="assets/img/galeria/ukulele-janela-640.webp" alt="Peças de Mogno Africano expostas junto à janela" width="427" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/palestra-1800.webp" aria-label="Ampliar foto: Palestra técnica sobre o planejamento das linhas de plantio com GPS"><img src="assets/img/galeria/palestra-640.webp" alt="Palestra técnica sobre o planejamento das linhas de plantio com GPS" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/esferas-1800.webp" aria-label="Ampliar foto: Esferas torneadas em Mogno Africano com a marca do IBF"><img src="assets/img/galeria/esferas-640.webp" alt="Esferas torneadas em Mogno Africano com a marca do IBF" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/fundadores-1800.webp" aria-label="Ampliar foto: Fundadores do IBF no palco do Workshop"><img src="assets/img/galeria/fundadores-640.webp" alt="Fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/esfera-1800.webp" aria-label="Ampliar foto: Esfera de Mogno Africano mostrando os anéis da madeira"><img src="assets/img/galeria/esfera-640.webp" alt="Esfera de Mogno Africano mostrando os anéis da madeira" width="359" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/kits-1800.webp" aria-label="Ampliar foto: Kits do participante com a marca do Workshop"><img src="assets/img/galeria/kits-640.webp" alt="Kits do participante com a marca do Workshop" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/album-1800.webp" aria-label="Ampliar foto: Álbum com fotos das florestas e da colheita do Mogno Africano"><img src="assets/img/galeria/album-640.webp" alt="Álbum com fotos das florestas e da colheita do Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/tabuas-1800.webp" aria-label="Ampliar foto: Tábuas e utensílios produzidos em Mogno Africano"><img src="assets/img/galeria/tabuas-640.webp" alt="Tábuas e utensílios produzidos em Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/higino-microfone-1800.webp" aria-label="Ampliar foto: Higino Aquino falando ao microfone"><img src="assets/img/galeria/higino-microfone-640.webp" alt="Higino Aquino falando ao microfone" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="assets/img/galeria/exposicao-1800.webp" aria-label="Ampliar foto: Exposição de produtos de Mogno Africano no espaço do evento"><img src="assets/img/galeria/exposicao-640.webp" alt="Exposição de produtos de Mogno Africano no espaço do evento" width="960" height="640" loading="lazy" decoding="async"></button></li>
+    </ul>
+    </div>
+    <div class="wrap">
+      <a class="eds__more" href="https://ibflorestas.com.br/imersao-do-investimento-em-mogno-africano-12-anos-de-workshops-e-o-convite-para-a-21a-edicao/" target="_blank" rel="noopener">Leia a história completa: 12 anos de Workshops →</a>
+    </div>
+    <dialog class="lightbox" aria-label="Foto ampliada">
+    <img class="lightbox__img" src="" alt="">
+    <button class="lightbox__close" type="button" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Próxima foto">›</button>
+  </dialog>
   </div>
 </section>
 
 <!-- ============ Inscrições ============ -->
-<section class="section has-leaves section--lavanda" id="inscricao" aria-labelledby="insc-title">
-  <span class="leaves leaves--bl leaves--navy" aria-hidden="true"></span>
+<section class="section section--lavanda" id="inscricao" aria-labelledby="insc-title">
   <div class="wrap tickets">
     <div class="reveal">
       <span class="eyebrow">Inscrições abertas</span>

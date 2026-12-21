@@ -120,6 +120,48 @@ const CONFIG = {
     navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
   }
 
+  /* ---------- Galeria: faixa contínua + foto ampliada ---------- */
+  const gal = $("[data-gallery]");
+  if (gal) {
+    const track = $(".gal__track", gal);
+    const originals = $$(".gal__item", track);
+    // duplica as fotos para o movimento não ter emenda; a cópia fica fora da leitura e do Tab
+    originals.forEach(li => {
+      const c = li.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      $("button", c).tabIndex = -1;
+      track.append(c);
+    });
+    const toggle = $(".gal__toggle");
+    toggle?.addEventListener("click", () => {
+      const paused = gal.classList.toggle("is-paused");
+      toggle.setAttribute("aria-pressed", paused);
+      $(".gal__toggle-txt", toggle).textContent = paused ? "Retomar" : "Pausar";
+    });
+
+    const dlg = $(".lightbox");
+    const big = $(".lightbox__img", dlg);
+    let idx = 0;
+    const show = i => {
+      idx = (i + originals.length) % originals.length;
+      const b = $("button", originals[idx]);
+      big.src = b.dataset.full;
+      big.alt = $("img", b).alt;
+    };
+    $$(".gal__btn", track).forEach((b, i) => b.addEventListener("click", () => {
+      show(i % originals.length);
+      dlg.showModal();
+    }));
+    $(".lightbox__close", dlg).addEventListener("click", () => dlg.close());
+    $(".lightbox__nav--prev", dlg).addEventListener("click", () => show(idx - 1));
+    $(".lightbox__nav--next", dlg).addEventListener("click", () => show(idx + 1));
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  }
+
   /* ---------- Faixa de edições anteriores ---------- */
   const eds = $(".eds__list");
   if (eds) $$(".eds__btn").forEach(b => b.addEventListener("click", () => {

@@ -156,14 +156,23 @@ const CONFIG = {
     poster.loading = "lazy";
     poster.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     box.prepend(poster);
-    $(".video__play", box).addEventListener("click", () => {
+    const titulo = $(".video__play", box).getAttribute("aria-label").replace(/^Assistir ao (vídeo )?/, "");
+    const tocar = (auto = false) => {
       const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.title = $(".video__play", box).getAttribute("aria-label").replace(/^Assistir ao (vídeo )?/, "");
+      // automático: começa sem som (regra dos navegadores) e em loop; o som liga pelo controle do YouTube
+      const extra = auto ? `&mute=1&loop=1&playlist=${id}&playsinline=1` : "";
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1${extra}`;
+      f.title = titulo;
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       box.replaceChildren(f);
-    });
+    };
+    $(".video__play", box).addEventListener("click", () => tocar(false));
+    // vídeo da hero: começa sozinho depois que a página carrega (menos para quem pede menos movimento)
+    if (box.hasAttribute("data-autoplay") && !reduceMotion) {
+      const iniciar = () => setTimeout(() => { if (box.querySelector(".video__play")) tocar(true); }, 600);
+      if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar, { once: true });
+    }
   });
 
   /* ---------- Abas do FAQ ---------- */

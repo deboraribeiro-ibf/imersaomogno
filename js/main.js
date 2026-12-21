@@ -11,7 +11,8 @@ const CONFIG = {
   },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
-    comoFunciona: "mL0Tfs-wlow",
+    hero: "ggpAV-8u3R0",          // vídeo principal, na hero
+    comoFunciona: "mL0Tfs-wlow",  // antigo vídeo da hero (sem uso no momento)
     afterMovie: "5o5UPxLktFs"
   }
 };

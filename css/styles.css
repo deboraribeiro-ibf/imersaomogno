@@ -98,7 +98,8 @@ strong,b{font-weight:700}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:var(--header-h)}
 .logo{display:inline-flex;flex-direction:column;text-decoration:none;font:700 .72rem/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 .logo span:last-child{border-top:1.5px solid rgba(255,255,255,.85);padding-top:2px;margin-top:2px}
-.logo__img{display:block;height:38px;width:auto}
+.logo__img{display:block;height:46px;width:auto}
+@media (max-width:599px){.site-header .logo__img{height:38px}}
 .site-footer .logo__img{height:46px}
 .topnav{display:none;margin-left:auto;gap:2px;align-items:center}
 .topnav a{padding:8px 12px;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.85);text-decoration:none;border-radius:999px;transition:color .2s ease, background-color .2s ease}
@@ -272,6 +273,11 @@ strong,b{font-weight:700}
 .editions{display:grid;gap:clamp(32px, 5vw, 56px);align-items:center}
 @media (min-width:900px){.editions{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .editions .btn{margin-top:28px}
+
+/* Transição Workshop → Imersão */
+.legacy{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--linha-clara)}
+.legacy img{height:40px;width:auto;flex:none}
+.legacy p{font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.75);max-width:30ch}
 
 /* Edições anteriores: galeria de fotos dentro da seção escura */
 .eds{margin-top:clamp(48px, 7vw, 80px)}

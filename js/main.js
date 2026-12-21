@@ -5,12 +5,10 @@
 const CONFIG = {
   // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
   links: {
+    checkout:  { url: "", fallback: "#inscricao", sameTab: true },  // Lastlink: link do checkout do ingresso
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
     contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
-  // Formulário de pré-inscrição do RD Station (código de incorporação: RD > Conversão > Formulários > Integrar ao site)
-  // Cole aqui os dois valores de new RDStationForms('IDENTIFICADOR', 'TOKEN'). Vazio: aparece o botão de WhatsApp.
-  rdForm: { id: "", token: "UA-8937815-4" },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
     hero: "ggpAV-8u3R0",          // vídeo principal, na hero
@@ -34,32 +32,103 @@ const CONFIG = {
     if (!cfg) return;
     if (cfg.url) {
       a.href = cfg.url;
-      if (/^https?:/.test(cfg.url)) { a.target = "_blank"; a.rel = "noopener"; }
+      if (/^https?:/.test(cfg.url) && !cfg.sameTab) { a.target = "_blank"; a.rel = "noopener"; }
+      if (a.dataset.link === "checkout") a.addEventListener("click", () =>
+        (window.dataLayer = window.dataLayer || []).push({ event: "clique_checkout", cta: a.dataset.cta || "" }));
     } else {
       a.href = cfg.fallback;
     }
   });
 
-  /* ---------- Formulário do RD Station (mesmo padrão da LP Floresta Modelo) ---------- */
+  /* ---------- Pré-inscrição: envia para a conversão "workshop" do RD Station ---------- */
   (() => {
-    const slot = document.getElementById("rd-form-slot");
-    const fallback = document.getElementById("rd-fallback");
-    if (!slot) return;
-    const showFallback = (falhou = true) => {
-      if (slot.children.length) return;
-      const p = fallback.querySelector("[data-msg-erro]");
-      if (falhou && p) p.textContent = p.dataset.msgErro;
-      fallback.hidden = false;
+    const form = document.getElementById("lead-form");
+    if (!form) return;
+    const sink = document.querySelector('iframe[name="rd-sink"]');
+    const ok = document.getElementById("form-success");
+    const formErr = document.getElementById("form-err");
+    const digits = v => (v || "").replace(/\D/g, "");
+
+    // máscaras leves
+    const cel = form.elements.mobile_phone, cpf = form.elements.cf_cpf;
+    cel.addEventListener("input", () => {
+      const d = digits(cel.value).slice(0, 11);
+      cel.value = d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3")
+               : d.length > 6 ? d.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3")
+               : d.length > 2 ? d.replace(/(\d{2})(\d{0,5})/, "($1) $2") : d;
+    });
+    cpf.addEventListener("input", () => {
+      const d = digits(cpf.value).slice(0, 11);
+      cpf.value = d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    });
+
+    const cpfValido = c => {
+      c = digits(c);
+      if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+      for (let t = 9; t < 11; t++) {
+        let s = 0;
+        for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+        if (((10 * s) % 11) % 10 !== +c[t]) return false;
+      }
+      return true;
     };
-    const { id, token } = CONFIG.rdForm;
-    if (!id) return showFallback(false);
-    slot.id = id;                                   // o RD procura o elemento pelo identificador do formulário
-    const sc = document.createElement("script");
-    sc.src = "https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js";
-    sc.onload = () => { try { new RDStationForms(id, token).createForm(); } catch (e) { showFallback(); } };
-    sc.onerror = () => showFallback();
-    document.body.append(sc);
-    setTimeout(() => showFallback(), 8000);                 // bloqueador ou rede lenta: WhatsApp no lugar
+    const regras = {
+      name: v => v.trim().length >= 3 || "Informe seu nome completo.",
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Informe um e-mail válido.",
+      mobile_phone: v => digits(v).length >= 10 || "Informe o celular com DDD.",
+      cf_cpf: v => cpfValido(v) || "Confira o CPF.",
+      cf_profissao_ii: v => !!v || "Selecione sua profissão.",
+      cf_endereco_completo_p_envio_do_livro: v => v.trim().length >= 10 || "Informe o endereço completo, com CEP e cidade."
+    };
+    const checar = el => {
+      const r = regras[el.name](el.value);
+      const err = document.getElementById(el.id + "-err");
+      const msg = r === true ? "" : r;
+      err.textContent = msg;
+      el.toggleAttribute("aria-invalid", !!msg);
+      if (msg) el.setAttribute("aria-describedby", err.id); else el.removeAttribute("aria-describedby");
+      return !msg;
+    };
+    Object.keys(regras).forEach(n => form.elements[n].addEventListener("blur", e => { if (e.target.value) checar(e.target); }));
+
+    // origem do lead (cookies do código de monitoramento do RD), como na LP do RD
+    const cookie = n => (document.cookie.match("(^|;)\\s*" + n + "=([^;]*)") || [])[2] || "";
+    const preencherOrigem = () => {
+      form.elements.traffic_source.value = decodeURIComponent(cookie("__trf.src"));
+      form.elements.c_utmz.value = decodeURIComponent(cookie("__utmz"));
+      try { form.elements.client_tracking_id.value = JSON.parse(decodeURIComponent(cookie("rdtrk"))).id || ""; } catch (e) {}
+    };
+
+    let enviando = false;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      formErr.textContent = "";
+      const campos = Object.keys(regras).map(n => form.elements[n]);
+      const invalidos = campos.filter(el => !checar(el));
+      if (invalidos.length) { invalidos[0].focus(); return; }
+      if (enviando) return;
+      enviando = true;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Enviando…";
+      preencherOrigem();
+      // envia os números do celular com +55 e o CPF só com dígitos, como a LP do RD
+      const celOrig = cel.value, cpfOrig = cpf.value;
+      cel.value = "+55" + digits(celOrig); cpf.value = digits(cpfOrig);
+      let terminou = false;
+      const concluir = () => {
+        if (terminou) return; terminou = true;
+        (window.dataLayer = window.dataLayer || []).push({ event: "pre_inscricao_enviada", form_id: "imersao_workshop" });
+        form.hidden = true; ok.hidden = false; ok.focus();
+      };
+      sink.addEventListener("load", concluir, { once: true });
+      form.submit();
+      cel.value = celOrig; cpf.value = cpfOrig;
+      setTimeout(() => {
+        if (terminou) return;
+        enviando = false; btn.disabled = false; btn.textContent = "Enviar pré-inscrição";
+        formErr.innerHTML = 'Não conseguimos confirmar o envio. Tente de novo ou faça sua pré-inscrição pelo <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">WhatsApp</a>.';
+      }, 15000);
+    });
   })();
 
   /* ---------- Vídeos do YouTube: carregam só no clique ---------- */

@@ -40,6 +40,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;font-family:var(--sans);font-size:1rem;font-weight:400;line-height:1.6;color:var(--tinta);background:var(--branco);-webkit-font-smoothing:antialiased}
 img,video,iframe,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
 img{height:auto}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;letter-spacing:-.015em;margin:0;color:inherit}
 h2{font-size:clamp(1.6rem, 3.2vw, 2.4rem)}
@@ -316,6 +317,7 @@ strong,b{font-weight:700}
 .includes li{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--tinta-2)}
 .includes .icon{width:16px;height:16px;stroke-width:2.2;color:var(--navy)}
 .ticket .btn{margin-top:24px}
+.ticket__secure{margin-top:10px}
 .ticket__secure{margin-top:12px;text-align:center;font-size:.76rem;color:var(--tinta-2)}
 
 /* Cartão do formulário */
@@ -324,43 +326,33 @@ strong,b{font-weight:700}
 .form-card__title{font:600 1.4rem/1.2 var(--display);color:var(--navy)}
 .form-card__note{margin:8px 0 22px;font-size:.88rem;color:var(--tinta-2)}
 
-/* Formulário do RD Station com o visual da LP (regras pelo elemento, valem qualquer que seja a classe gerada pelo RD) */
-.rd-form{--erro:#B50404;font:400 1rem/1.6 var(--sans);color:var(--tinta)}
-.rd-form section,.rd-form .bricks--section,.rd-form .bricks--column,.rd-form .bricks--row,
-.rd-form [class*="bricks--component"]:not(button),.rd-form form{
-  background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;
-  border:0!important;box-shadow:none!important;min-height:0!important}
-.rd-form form{display:grid!important;gap:16px!important}
-.rd-form .bricks-form__fieldset{display:grid;gap:16px}
-.rd-form .bricks-form__field{display:flex!important;flex-direction:column;gap:6px;margin:0!important;padding:0!important;width:auto!important;min-width:0}
-.rd-form label,.rd-form legend,.rd-form .bricks-form__label{font:600 .88rem/1.4 var(--sans)!important;color:var(--tinta)!important;text-align:left!important;padding:0!important;margin:0!important}
-.rd-form input[type=text],.rd-form input[type=email],.rd-form input[type=tel],.rd-form input[type=number],
-.rd-form input[type=date],.rd-form input[type=url],.rd-form select,.rd-form textarea{
-  width:100%!important;min-height:48px!important;height:auto!important;padding:12px 14px!important;
-  font:400 1rem/1.3 var(--sans)!important;color:var(--tinta)!important;background:#fff!important;
-  border:1px solid rgba(27,29,63,.25)!important;border-radius:var(--radius)!important;box-shadow:none!important;
-  transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
-.rd-form textarea{min-height:96px!important}
-.rd-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2322243D' stroke-width='1.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px!important;padding-right:38px!important}
-.rd-form input::placeholder,.rd-form textarea::placeholder{color:#7C7F95!important}
-.rd-form input:focus,.rd-form select:focus,.rd-form textarea:focus{outline:none!important;border-color:var(--navy)!important;box-shadow:0 0 0 3px rgba(34,36,61,.18)!important}
-.rd-form input.error,.rd-form select.error,.rd-form textarea.error{border-color:var(--erro)!important;box-shadow:0 0 0 1px var(--erro)!important}
-.rd-form label.error,.rd-form .error-message,.rd-form .bricks-form__field__error{font:500 .82rem/1.4 var(--sans)!important;color:var(--erro)!important}
-.rd-form input[type=radio],.rd-form input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;margin:0 8px 0 0!important;accent-color:var(--navy);vertical-align:middle}
-.rd-form button,.rd-form input[type=submit],.rd-form .bricks--component-button{
-  display:flex!important;width:100%!important;align-items:center;justify-content:center;min-height:52px!important;height:auto!important;
-  margin:6px 0 0!important;padding:14px 28px!important;font:600 1rem/1.2 var(--sans)!important;color:#fff!important;
-  background:var(--vermelho)!important;border:0!important;border-radius:var(--radius)!important;box-shadow:none!important;cursor:pointer;
-  text-transform:none!important;letter-spacing:0!important;transition:background-color .2s ease, transform .2s ease}
-.rd-form button:hover,.rd-form input[type=submit]:hover{background:var(--vermelho-hover)!important;transform:translateY(-1px)}
-.rd-form a{color:var(--navy)!important;font-weight:500}
-.rd-form p,.rd-form .bricks--component-text{font-size:.82rem;color:var(--tinta-2)}
-/* esconde o título que o RD insere no bloco (o título já está no cartão) */
-.rd-form h1,.rd-form h2,.rd-form h3,.rd-form h4,.rd-form h5,.rd-form h6,
-.rd-form [class*="form__title"],.rd-form [class*="form-title"]{display:none!important}
-.rd-fallback{text-align:center}
-.rd-fallback p{margin:0 0 16px;color:var(--tinta-2)}
-.rd-form .rd-fallback .btn{color:#fff!important}
+/* Formulário de pré-inscrição */
+.lead-form{display:grid;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f-row{display:grid;gap:16px}
+@media (min-width:560px){.f-row{grid-template-columns:1fr 1fr}}
+.f label{font-size:.88rem;font-weight:600;color:var(--tinta)}
+.req{color:var(--vermelho)}
+.f input,.f select{width:100%;min-height:48px;padding:12px 14px;font:400 1rem/1.3 var(--sans);color:var(--tinta);background:#fff;
+  border:1px solid rgba(27,29,63,.25);border-radius:var(--radius);transition:border-color .2s ease, box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+.f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2322243D' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px;padding-right:38px}
+.f input::placeholder{color:#8A8DA3}
+.f input:focus-visible,.f select:focus-visible{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(34,36,61,.18)}
+.f [aria-invalid]{border-color:var(--vermelho);box-shadow:0 0 0 1px var(--vermelho)}
+.f__err{margin:0;font-size:.8rem;font-weight:500;color:var(--vermelho)}
+.f__err:empty{display:none}
+.f__err--form a{color:inherit}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.lead-form .btn{margin-top:6px}
+.lead-form .btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.form-legal{margin:0;font-size:.78rem;line-height:1.5;color:var(--tinta-2);text-align:center}
+.form-legal a{color:var(--navy);font-weight:600}
+.success{text-align:center;padding:16px 0 8px}
+.success:focus{outline:none}
+.success__icon{width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 16px}
+.success__icon .icon{width:28px;height:28px;stroke-width:2.2}
+.success__title{font:600 1.4rem/1.2 var(--display);color:var(--navy)}
+.success p:last-child{margin:10px auto 0;max-width:40ch;font-size:.92rem;color:var(--tinta-2)}
 
 /* ---------- FAQ ---------- */
 .tabs{display:flex;justify-content:center;gap:6px;margin-bottom:28px;flex-wrap:wrap}

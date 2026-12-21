@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612211500">
+  <link rel="stylesheet" href="css/styles.css?v=202612211506">
   <script>document.documentElement.classList.add('js')</script>
 
   <!-- Google Tag Manager (mesmo container da página atual no WordPress) -->
@@ -61,7 +61,7 @@
       <a href="#duvidas">Dúvidas</a>
       <a href="#local">Local</a>
     </nav>
-    <a class="btn btn--sm" href="#inscricao">Inscreva-se</a>
+    <a class="btn btn--sm" href="#inscricao" data-link="checkout" data-cta="header">Inscreva-se</a>
   </div>
   <div class="progress" aria-hidden="true"><span></span></div>
 </header>
@@ -81,7 +81,7 @@
       <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Evento presencial</li>
     </ul>
     <div class="hero__ctas">
-      <a class="btn" href="#inscricao">Garantir minha vaga</a>
+      <a class="btn" href="#inscricao" data-link="checkout" data-cta="hero">Garantir minha vaga</a>
       <a class="btn btn--ghost" href="#como-funciona">Ver como funciona</a>
     </div>
     <p class="hero__note">Vagas limitadas · parcele em até 3x sem juros</p>
@@ -265,7 +265,7 @@
         </div>
       </li>
     </ol>
-    <div class="cta-row"><a class="btn" href="#inscricao">Garantir minha vaga</a></div>
+    <div class="cta-row"><a class="btn" href="#inscricao" data-link="checkout" data-cta="programacao">Garantir minha vaga</a></div>
   </div>
 </section>
 
@@ -310,7 +310,7 @@
       <span class="eyebrow">+20 edições</span>
       <h2 id="ed-title">Conecte-se com quem entende de florestas</h2>
       <p class="lead">Aperte o play e confira os melhores momentos da 20ª edição.</p>
-      <a class="btn" href="#inscricao">Quero participar da próxima</a>
+      <a class="btn" href="#inscricao" data-link="checkout" data-cta="edicoes">Quero participar da próxima</a>
     </div>
     <div class="reveal" style="--i:1">
       <div class="video" data-video="afterMovie">
@@ -383,20 +383,78 @@
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Coffee break</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado de 8 horas (sob solicitação)</li>
           </ul>
+          <a class="btn btn--block ticket__buy" href="#inscricao" data-link="checkout" data-cta="ingresso">Garantir minha vaga · R$ 900</a>
+          <p class="ticket__secure">Pagamento seguro · parcele em até 3x sem juros</p>
         </div>
       </div>
     </div>
 
     <div class="form-card reveal" style="--i:1">
-      <p class="form-card__title">Pré-inscrição</p>
-      <p class="form-card__note">Preencha seus dados. Nossa equipe entra em contato para concluir a inscrição e confirmar o pagamento.</p>
-      <!-- Formulário do RD Station: o identificador fica em CONFIG.rdForm, no js/main.js -->
-      <div class="rd-form" id="rd-form-wrap">
-        <div role="main" id="rd-form-slot"></div>
-        <div class="rd-fallback" id="rd-fallback" hidden>
-          <p data-msg-erro="Não foi possível carregar o formulário agora. Faça sua pré-inscrição com a nossa equipe pelo WhatsApp.">Faça sua pré-inscrição com a nossa equipe pelo WhatsApp.</p>
-          <a class="btn btn--block" href="https://wa.me/5543988355056?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano." target="_blank" rel="noopener">Pré-inscrição pelo WhatsApp</a>
+      <p class="form-card__title">Prefere falar com a equipe?</p>
+      <p class="form-card__note">Faça sua pré-inscrição. Nossa equipe entra em contato para tirar dúvidas, concluir a inscrição e confirmar o pagamento. Campos com <span class="req">*</span> são obrigatórios.</p>
+      <!-- Pré-inscrição: envia para a MESMA conversão da LP do RD (identificador "workshop").
+           Endereço, token e identificador ficam nos campos ocultos abaixo. -->
+      <form class="lead-form" id="lead-form" action="https://cta-redirect.rdstation.com/v2/conversions" method="post" target="rd-sink" novalidate>
+        <input type="hidden" name="token_rdstation" value="d0bf775f4608bb75e340d2d8615bd1b7">
+        <input type="hidden" name="conversion_identifier" value="workshop">
+        <input type="hidden" name="traffic_source" value="">
+        <input type="hidden" name="c_utmz" value="">
+        <input type="hidden" name="client_tracking_id" value="">
+
+        <div class="f">
+          <label for="f-nome">Nome <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-nome" name="name" type="text" autocomplete="name" required>
+          <p class="f__err" id="f-nome-err"></p>
         </div>
+        <div class="f">
+          <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <p class="f__err" id="f-email-err"></p>
+        </div>
+        <div class="f-row">
+          <div class="f">
+            <label for="f-cel">Celular com DDD <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-cel" name="mobile_phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 99999-9999" required>
+            <p class="f__err" id="f-cel-err"></p>
+          </div>
+          <div class="f">
+            <label for="f-cpf">CPF <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-cpf" name="cf_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" required>
+            <p class="f__err" id="f-cpf-err"></p>
+          </div>
+        </div>
+        <div class="f">
+          <label for="f-prof">Qual sua profissão? <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-prof" name="cf_profissao_ii" required>
+            <option value="">Selecione</option>
+            <option>Diretor</option><option>Advogado</option><option>Médico</option><option>Empresário</option>
+            <option>Microempreendedor</option><option>Produtor Rural</option><option>Engenheiro</option>
+            <option>Servidor Público</option><option>Desempregado</option><option>Outros</option>
+          </select>
+          <p class="f__err" id="f-prof-err"></p>
+        </div>
+        <div class="f">
+          <label for="f-end">Endereço completo para envio do livro <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-end" name="cf_endereco_completo_p_envio_do_livro" type="text" autocomplete="street-address" placeholder="Rua, nº, CEP, cidade/UF" required>
+          <p class="f__err" id="f-end-err"></p>
+        </div>
+
+        <!-- armadilha contra robôs (mesmos campos da LP do RD): pessoas não veem nem preenchem -->
+        <div class="hp" aria-hidden="true">
+          <input type="text" name="emP7yF13ld" tabindex="-1" autocomplete="off" value="">
+          <input type="text" name="sh0uldN07ch4ng3" tabindex="-1" autocomplete="off" value="should_not_change">
+        </div>
+
+        <button class="btn btn--block" type="submit">Enviar pré-inscrição</button>
+        <p class="f__err f__err--form" id="form-err" role="alert"></p>
+        <p class="form-legal">Ao enviar, você concorda com a <a href="politica-de-privacidade.html">Política de privacidade</a>. Prefere falar com alguém? <a href="https://wa.me/5543988355056?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano." target="_blank" rel="noopener">Pré-inscrição pelo WhatsApp</a>.</p>
+      </form>
+      <iframe name="rd-sink" title="Envio do formulário" hidden tabindex="-1"></iframe>
+
+      <div class="success" id="form-success" tabindex="-1" hidden>
+        <div class="success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+        <p class="success__title">Pré-inscrição enviada!</p>
+        <p>Nossa equipe vai entrar em contato pelo celular informado para concluir a inscrição e confirmar o pagamento.</p>
       </div>
     </div>
   </div>
@@ -580,9 +638,10 @@
 
 <!-- CTA fixo no mobile -->
 <div class="sticky-cta" aria-hidden="true">
-  <a class="btn btn--block" href="#inscricao" tabindex="-1">Garantir minha vaga</a>
+  <a class="btn btn--block" href="#inscricao" data-link="checkout" data-cta="sticky" tabindex="-1">Garantir minha vaga</a>
 </div>
 
-<script src="js/main.js?v=202612211500" defer></script>
+<script src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/4fccbb86-3234-4930-8ae4-4da2dcea557e-loader.js" async></script>
+<script src="js/main.js?v=202612211506" defer></script>
 </body>
 </html>

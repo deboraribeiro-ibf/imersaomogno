@@ -7,10 +7,17 @@ Site estático, sem build e sem dependências: HTML, CSS e JS puros.
 index.html                  página principal
 politica-de-privacidade.html
 css/styles.css              tokens no topo (cores, fontes, espaçamentos)
-js/main.js                  CONFIG no topo: formulário do RD, contato e IDs dos vídeos
+js/main.js                  CONFIG no topo: checkout (Lastlink), contato e IDs dos vídeos
 assets/img/                 fotos (hero, plateia, Higino, logo, og.jpg)
 .nojekyll                   evita o processamento Jekyll do GitHub Pages
 ```
+
+## Pré-inscrição (RD Station)
+
+O formulário da seção de inscrição é HTML próprio e envia para a mesma conversão da antiga LP do RD
+(`conversion_identifier = workshop`, token público da conta), pelo endpoint `https://cta-redirect.rdstation.com/v2/conversions`.
+Campos: `name`, `email`, `mobile_phone` (+55…), `cf_profissao_ii`, `cf_cpf` (só dígitos) e `cf_endereco_completo_p_envio_do_livro`.
+No envio, a página dispara o evento `pre_inscricao_enviada` no dataLayer; o clique nos botões de compra dispara `clique_checkout`.
 
 ## Rodar localmente
 
@@ -25,7 +32,7 @@ Tudo que está pendente aparece na página com contorno tracejado vermelho (clas
 Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, WhatsApp, vídeos do YouTube, GTM-NHG355N, FAQ completo, foto do Higino Aquino, horário (9h às 17h) e programação da 21ª edição. Ingresso com valor fixo (R$ 900), sem lotes. Marca da Imersão (versão sem a frase de tagline) no cabeçalho, rodapé e og.jpg; logo do Workshop só na seção +20 edições, marcando a transição de nome e ícone do IBF (favicon). Brandbook aplicado: Poppins nos títulos, azul #22243D, preto #0B0A00, borda serrilhada no ingresso e assinatura Imersão | IBF no rodapé. Vídeo "Como funciona" na hero. Edições anteriores como galeria automática de fotos (pausa, foto ampliada) com link para o artigo do blog. Foto da equipe na seção Sobre. Folhas de fundo removidas para refinamento.
 
 - [ ] Ao transferir o domínio: trocar o endereço da `og:image` no `index.html`
-- [ ] Formulário do RD: colar o identificador em `CONFIG.rdForm.id` (js/main.js). Sem ele, o cartão mostra o botão de WhatsApp
+- [ ] Link do checkout da Lastlink em `CONFIG.links.checkout.url` (js/main.js). Vazio: os botões levam à seção de inscrição
 - [ ] Texto da política de privacidade (`politica-de-privacidade.html`)
 
 ## Cache dos navegadores

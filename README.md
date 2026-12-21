@@ -22,16 +22,15 @@ python3 -m http.server 8080   # depois abra http://localhost:8080
 
 Tudo que está pendente aparece na página com contorno tracejado vermelho (classe `.tbd`) ou como placeholder cinza (`.ph`).
 
-- [ ] Link de checkout do ingresso → `CONFIG.links.checkout` em `js/main.js`
-- [ ] Link da simulação → `CONFIG.links.simulacao`
-- [ ] Contato (e-mail ou WhatsApp) → `CONFIG.links.contato`
-- [ ] IDs do YouTube: "Como funciona" e "After Movie" → `CONFIG.videos`
+Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, WhatsApp, vídeos do YouTube, GTM-NHG355N, FAQ completo e foto do Higino Aquino.
+
 - [ ] Valores do 2º e 3º lote
-- [ ] Horário do evento (FAQ e seção Local)
-- [ ] Respostas: certificado, não comparecimento, prazo até a colheita, investimento mínimo
-- [ ] Fotos: fundo do hero, plateia, Higino Aquino; logo oficial em SVG; `og.jpg` (1200×630)
-- [ ] Texto da política de privacidade (ou apontar para a do site do IBF)
-- [ ] Snippet do Google Tag Manager no `<head>`
+- [ ] Horário e programação do evento
+- [ ] Fotos: fundo do hero e plateia de uma edição anterior
+- [ ] Logo oficial do Workshop e logo IBF + Workshop do rodapé
+- [ ] `og.jpg` (1200×630) para compartilhamento
+- [ ] Texto da política de privacidade (`politica-de-privacidade.html`)
+- [ ] Destino do link "Edições anteriores" (hoje o blog no WordPress, que sai do ar com a transferência)
 
 ## Publicação (GitHub Pages)
 

@@ -5,14 +5,14 @@
 const CONFIG = {
   // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
   links: {
-    checkout:  { url: "", fallback: "#inscricao" },   // plataforma de pagamento do ingresso
-    simulacao: { url: "", fallback: "#inscricao" },   // página/ferramenta de simulação
-    contato:   { url: "mailto:contato@ibflorestas.org.br", fallback: "#duvidas" } // ou link do WhatsApp
+    checkout:  { url: "https://conteudo.ibflorestas.com.br/workshop", fallback: "#inscricao" },   // pré-inscrição (RD Station)
+    simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
+    contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
-    comoFunciona: "",
-    afterMovie: ""
+    comoFunciona: "mL0Tfs-wlow",
+    afterMovie: "5o5UPxLktFs"
   }
 };
 

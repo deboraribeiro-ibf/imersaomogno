@@ -5,10 +5,12 @@
 const CONFIG = {
   // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
   links: {
-    checkout:  { url: "https://conteudo.ibflorestas.com.br/workshop", fallback: "#inscricao" },   // pré-inscrição (RD Station)
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
     contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
+  // Formulário de pré-inscrição do RD Station (código de incorporação: RD > Conversão > Formulários > Integrar ao site)
+  // Cole aqui os dois valores de new RDStationForms('IDENTIFICADOR', 'TOKEN'). Vazio: aparece o botão de WhatsApp.
+  rdForm: { id: "", token: "UA-8937815-4" },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
     hero: "ggpAV-8u3R0",          // vídeo principal, na hero
@@ -37,6 +39,28 @@ const CONFIG = {
       a.href = cfg.fallback;
     }
   });
+
+  /* ---------- Formulário do RD Station (mesmo padrão da LP Floresta Modelo) ---------- */
+  (() => {
+    const slot = document.getElementById("rd-form-slot");
+    const fallback = document.getElementById("rd-fallback");
+    if (!slot) return;
+    const showFallback = (falhou = true) => {
+      if (slot.children.length) return;
+      const p = fallback.querySelector("[data-msg-erro]");
+      if (falhou && p) p.textContent = p.dataset.msgErro;
+      fallback.hidden = false;
+    };
+    const { id, token } = CONFIG.rdForm;
+    if (!id) return showFallback(false);
+    slot.id = id;                                   // o RD procura o elemento pelo identificador do formulário
+    const sc = document.createElement("script");
+    sc.src = "https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js";
+    sc.onload = () => { try { new RDStationForms(id, token).createForm(); } catch (e) { showFallback(); } };
+    sc.onerror = () => showFallback();
+    document.body.append(sc);
+    setTimeout(() => showFallback(), 8000);                 // bloqueador ou rede lenta: WhatsApp no lugar
+  })();
 
   /* ---------- Vídeos do YouTube: carregam só no clique ---------- */
   $$("[data-video]").forEach(box => {

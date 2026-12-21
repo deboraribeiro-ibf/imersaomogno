@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=202612211412">
+  <link rel="stylesheet" href="css/styles.css?v=202612211500">
   <script>document.documentElement.classList.add('js')</script>
 
   <!-- Google Tag Manager (mesmo container da página atual no WordPress) -->
@@ -357,38 +357,46 @@
 <!-- ============ Inscrições ============ -->
 <section class="section section--lavanda" id="inscricao" aria-labelledby="insc-title">
   <div class="wrap tickets">
-    <div class="reveal">
-      <span class="eyebrow">Inscrições abertas</span>
-      <h2 id="insc-title">Garanta sua vaga</h2>
-      <p class="lead">As vagas são limitadas. Garanta a sua e parcele o ingresso em até 3x sem juros.</p>
-      <ul class="lots" aria-label="Resumo do evento">
-        <li class="lot"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>06 de março de 2027 · 9h às 17h</span></li>
-        <li class="lot"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Espaço Seiva · Alphaville, Barueri (SP)</span></li>
-        <li class="lot"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Evento presencial · vagas limitadas</span></li>
-      </ul>
-    </div>
-    <div class="ticket reveal" style="--i:1">
-      <div class="ticket__top on-dark">
-        <p class="ticket__lbl">Ingresso</p>
-        <p class="ticket__price" aria-label="R$ 900"><small>R$</small><span>900</span></p>
-        <p class="ticket__installments">ou em até 3x sem juros</p>
+    <div class="tickets__info">
+      <div class="reveal">
+        <span class="eyebrow">Inscrições abertas</span>
+        <h2 id="insc-title">Garanta sua vaga</h2>
+        <p class="lead">As vagas são limitadas. Garanta a sua e parcele o ingresso em até 3x sem juros.</p>
       </div>
-      <div class="ticket__body">
-        <div class="bonus">
-          <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
-          <span><span class="bonus__lbl">Bônus exclusivo</span><span class="bonus__txt">R$ 15.000 na contratação da sua floresta</span></span>
+      <div class="ticket reveal">
+        <div class="ticket__top on-dark">
+          <p class="ticket__lbl">Ingresso</p>
+          <p class="ticket__price" aria-label="R$ 900"><small>R$</small><span>900</span></p>
+          <p class="ticket__installments">ou em até 3x sem juros</p>
         </div>
-        <p class="includes__title">O ingresso inclui</p>
-        <ul class="includes">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso ao evento presencial</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso aos slides após o evento</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Livro Mogno Africano</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kit participante</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Coffee break</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado de 8 horas (sob solicitação)</li>
-        </ul>
-        <a class="btn btn--block" href="#" data-link="checkout" id="checkout-btn">Quero me inscrever</a>
-        <p class="ticket__secure">Faça sua pré-inscrição · nossa equipe entra em contato para confirmar</p>
+        <div class="ticket__body">
+          <div class="bonus">
+            <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
+            <span><span class="bonus__lbl">Bônus exclusivo</span><span class="bonus__txt">R$ 15.000 na contratação da sua floresta</span></span>
+          </div>
+          <p class="includes__title">O ingresso inclui</p>
+          <ul class="includes">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso ao evento presencial</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso aos slides após o evento</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Livro Mogno Africano</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kit participante</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Coffee break</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado de 8 horas (sob solicitação)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal" style="--i:1">
+      <p class="form-card__title">Pré-inscrição</p>
+      <p class="form-card__note">Preencha seus dados. Nossa equipe entra em contato para concluir a inscrição e confirmar o pagamento.</p>
+      <!-- Formulário do RD Station: o identificador fica em CONFIG.rdForm, no js/main.js -->
+      <div class="rd-form" id="rd-form-wrap">
+        <div role="main" id="rd-form-slot"></div>
+        <div class="rd-fallback" id="rd-fallback" hidden>
+          <p data-msg-erro="Não foi possível carregar o formulário agora. Faça sua pré-inscrição com a nossa equipe pelo WhatsApp.">Faça sua pré-inscrição com a nossa equipe pelo WhatsApp.</p>
+          <a class="btn btn--block" href="https://wa.me/5543988355056?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano." target="_blank" rel="noopener">Pré-inscrição pelo WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
@@ -421,7 +429,7 @@
       </details>
       <details>
         <summary>Como faço minha inscrição?</summary>
-        <div><p>Preencha a <a href="https://conteudo.ibflorestas.com.br/workshop" target="_blank" rel="noopener">pré-inscrição</a> ou fale com a nossa equipe pelo WhatsApp <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">(43) 98835-5056</a>.</p></div>
+        <div><p>Preencha a <a href="#inscricao">pré-inscrição aqui na página</a> ou fale com a nossa equipe pelo WhatsApp <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">(43) 98835-5056</a>.</p></div>
       </details>
       <details>
         <summary>Como confirmo minha inscrição?</summary>
@@ -575,6 +583,6 @@
   <a class="btn btn--block" href="#inscricao" tabindex="-1">Garantir minha vaga</a>
 </div>
 
-<script src="js/main.js?v=202612211412" defer></script>
+<script src="js/main.js?v=202612211500" defer></script>
 </body>
 </html>

@@ -83,6 +83,7 @@ const CONFIG = {
   const sticky = $(".sticky-cta");
   const hero = $(".hero");
   const tickets = $("#inscricao");
+  const leaves = $$(".leaves");
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
@@ -98,6 +99,11 @@ const CONFIG = {
       sticky.setAttribute("aria-hidden", !on);
       $("a", sticky).tabIndex = on ? 0 : -1;
     }
+    if (!reduceMotion) leaves.forEach(l => {
+      const r = l.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      l.style.setProperty("--leaf-y", `${((r.top + r.height / 2) - innerHeight / 2) * -0.12}px`);
+    });
     ticking = false;
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });

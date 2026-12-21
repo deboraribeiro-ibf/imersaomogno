@@ -56,7 +56,7 @@ strong,b{font-weight:700}
 .wrap{width:100%;max-width:calc(var(--max) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
 .section{padding-block:var(--sec-y)}
 .section--lavanda{background:var(--lavanda)}
-.section--dark{background:url("../assets/img/textura-folhas.webp") center/540px repeat, var(--navy);color:#fff}
+.section--dark{background:var(--navy);color:#fff}
 
 .eyebrow{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vermelho);margin-bottom:14px}
 .on-dark .eyebrow{color:rgba(255,255,255,.75)}
@@ -77,6 +77,24 @@ strong,b{font-weight:700}
 .ph__label{font-size:.78rem;font-weight:500;color:var(--tinta-2)}
 .ph--dark{background:var(--navy-3)}
 .ph--dark .ph__label{color:rgba(255,255,255,.78)}
+
+/* ---------- Folhas de fundo (brandbook) ----------
+   Uma só imagem (folhas.webp) usada como máscara: a cor e a opacidade vêm do CSS.
+   O bloco fica num canto e some em direção ao conteúdo; o JS dá um leve parallax (--leaf-y). */
+.has-leaves{position:relative;isolation:isolate;overflow:hidden}
+.leaves{position:absolute;z-index:-1;pointer-events:none;width:min(900px, 110vw);aspect-ratio:1;
+  --leaf-color:#fff;--leaf-op:.09;--leaf-rot:0deg;
+  -webkit-mask-image:radial-gradient(closest-side, #000 30%, transparent 100%);
+          mask-image:radial-gradient(closest-side, #000 30%, transparent 100%)}
+.leaves::before{content:"";position:absolute;inset:-15% -5%;background:var(--leaf-color);opacity:var(--leaf-op);
+  -webkit-mask:url("../assets/img/folhas.webp") center/560px repeat;
+          mask:url("../assets/img/folhas.webp") center/560px repeat;
+  transform:translate3d(0, var(--leaf-y, 0px), 0) rotate(var(--leaf-rot));will-change:transform}
+.leaves--tr{top:-30%;right:-22%;--leaf-rot:12deg}
+.leaves--tl{top:-32%;left:-24%;--leaf-rot:-18deg}
+.leaves--bl{bottom:-34%;left:-24%;--leaf-rot:28deg}
+.leaves--navy{--leaf-color:var(--navy);--leaf-op:.07}
+@media (max-width:767px){.leaves{width:130vw}.leaves--tr{top:-14%;right:-55%}.leaves--tl{top:-12%;left:-60%}.leaves--bl{bottom:-12%;left:-60%}}
 
 /* ---------- Botões ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;

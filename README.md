@@ -22,12 +22,11 @@ python3 -m http.server 8080   # depois abra http://localhost:8080
 
 Tudo que está pendente aparece na página com contorno tracejado vermelho (classe `.tbd`) ou como placeholder cinza (`.ph`).
 
-Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, WhatsApp, vídeos do YouTube, GTM-NHG355N, FAQ completo, foto do Higino Aquino, horário (9h às 17h) e programação da 21ª edição. Ingresso com valor fixo (R$ 900), sem lotes. Logo do Workshop, marca da Imersão, og.jpg e ícone do IBF (rodapé e favicon).
+Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, WhatsApp, vídeos do YouTube, GTM-NHG355N, FAQ completo, foto do Higino Aquino, horário (9h às 17h) e programação da 21ª edição. Ingresso com valor fixo (R$ 900), sem lotes. Logo do Workshop, marca da Imersão, og.jpg e ícone do IBF (favicon). Brandbook aplicado: Poppins nos títulos, azul #22243D, preto #0B0A00, foto de folhas no hero, textura de folhas nas seções escuras, borda serrilhada no ingresso e assinatura Imersão | IBF no rodapé. Edições anteriores em faixa de cartões com links para o blog.
 
-- [ ] Fotos: fundo do hero e plateia de uma edição anterior
+- [ ] Foto da plateia de uma edição anterior (seção Sobre)
 - [ ] Ao transferir o domínio: trocar o endereço da `og:image` no `index.html`
 - [ ] Texto da política de privacidade (`politica-de-privacidade.html`)
-- [ ] Destino do link "Edições anteriores" (hoje o blog no WordPress, que sai do ar com a transferência)
 
 ## Publicação (GitHub Pages)
 

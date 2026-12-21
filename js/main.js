@@ -114,6 +114,13 @@ const CONFIG = {
     navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
   }
 
+  /* ---------- Faixa de edições anteriores ---------- */
+  const eds = $(".eds__list");
+  if (eds) $$(".eds__btn").forEach(b => b.addEventListener("click", () => {
+    const card = $(".ed", eds);
+    eds.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 16) * 2, behavior: reduceMotion ? "auto" : "smooth" });
+  }));
+
   /* ---------- Entradas suaves ---------- */
   const reveals = $$(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {

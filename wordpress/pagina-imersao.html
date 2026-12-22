@@ -1,0 +1,624 @@
+<!-- =====================================================================
+  LP Imersão do Investimento em Mogno Africano: versão para WordPress
+  Cole TUDO num bloco "HTML personalizado", numa página com modelo em branco
+  ou de largura total. Estilos, scripts e imagens vêm do GitHub:
+  https://deboraribeiro-ibf.github.io/imersaomogno/
+  Gerado por wordpress/build.py. Não edite aqui: edite no GitHub e gere de novo.
+===================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://deboraribeiro-ibf.github.io/imersaomogno/wordpress/styles-wp.css?v=202612211529">
+<script>document.documentElement.classList.add('js')</script>
+<div id="imersao-lp">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.6c1.6.6 2.7 2.1 3 4.9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9Z"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5Z"/><path d="M12 14c0-3.3-2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5Z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.4 5.8 4.3 0 1.3-1.3 2.1-3 2.1-1.4 0-2.5-.6-3-1.6M12 6v1.8M12 16.3V18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3.5 8V6.5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1V8a2.5 2.5 0 0 0 0 5v1.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V13a2.5 2.5 0 0 0 0-5Z" transform="translate(0 1.5)"/><path d="M14 7v12" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+</svg>
+
+<!-- ============ Cabeçalho ============ -->
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Imersão do Investimento em Mogno Africano, início">
+      <picture><source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/marca-imersao-compacta.webp" type="image/webp"><img class="logo__img" src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/marca-imersao-compacta.png" alt="" width="1177" height="332"></picture>
+    </a>
+    <nav class="topnav" aria-label="Seções da página">
+      <a href="#sobre">Sobre</a>
+      <a href="#como-funciona">Como investir</a>
+      <a href="#programacao">Programação</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#local">Local</a>
+    </nav>
+    <a class="btn btn--sm" href="#inscricao">Inscreva-se</a>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ Hero ============ -->
+<section class="hero on-dark" id="topo" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+   <div class="hero__text">
+    <span class="eyebrow">21ª edição · Instituto Brasileiro de Florestas</span>
+    <h1 id="hero-title">Imersão do Investimento em Mogno Africano</h1>
+    <p class="hero__lead">Para quem considera propriedade, produção florestal e mercado da madeira: um dia para compreender a cadeia da madeira nobre specialty, da formação da floresta à comercialização.</p>
+    <ul class="chips" aria-label="Informações do evento">
+      <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><time datetime="2027-03-06T09:00">06 de março de 2027 · 9h às 17h</time></li>
+      <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Alphaville, Barueri (SP)</li>
+      <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Evento presencial</li>
+    </ul>
+    <div class="hero__ctas">
+      <a class="btn" href="#inscricao" data-link="checkout" data-cta="hero">Garantir minha vaga</a>
+      <a class="btn btn--ghost" href="#como-funciona">Ver como funciona</a>
+    </div>
+    <p class="hero__note">Vagas limitadas · parcele em até 3x sem juros</p>
+   </div>
+   <div class="hero__media">
+     <div class="video" data-video="hero" data-autoplay>
+       <div class="ph ph--dark"><span class="ph__label">Vídeo da Imersão do Investimento em Mogno Africano</span></div>
+       <button class="video__play" type="button" aria-label="Assistir ao vídeo da Imersão do Investimento em Mogno Africano"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+     </div>
+   </div>
+  </div>
+  <!-- <p class="hero__credit">Foto: viveiro da floresta</p> -->
+</section>
+
+<!-- ============ Números ============ -->
+<section class="section section--stats" aria-label="O IBF em números">
+  <div class="wrap">
+    <ul class="stats">
+      <li class="stat reveal" style="--i:0"><span class="stat__num">28</span><span class="stat__lbl">Fazendas em operação</span></li>
+      <li class="stat reveal" style="--i:1"><span class="stat__num">8.000</span><span class="stat__lbl">Hectares de mogno em MG</span></li>
+      <li class="stat reveal" style="--i:2"><span class="stat__num">2014</span><span class="stat__lbl">Ano da primeira edição</span></li>
+      <li class="stat reveal" style="--i:3"><span class="stat__num">+20</span><span class="stat__lbl">Edições realizadas</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Sobre a imersão ============ -->
+<section class="section section--lavanda" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap split">
+    <div class="split__media reveal">
+      <picture>
+        <source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/imersao-equipe.webp" type="image/webp">
+        <img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/imersao-equipe.jpg" alt="Equipe do IBF reunida no auditório em uma edição anterior" loading="lazy" width="1400" height="933">
+      </picture>
+    </div>
+    <div class="reveal" style="--i:1">
+      <span class="eyebrow">Sobre a imersão</span>
+      <h2 id="sobre-title">Conhecimento técnico para investir com segurança</h2>
+      <p class="lead">Criada pelo IBF em 2014, a Imersão apresenta o modelo de negócio florestal como alternativa de investimento sustentável e conecta especialistas, produtores e investidores.</p>
+      <p class="learn__title">O que você vai aprender</p>
+      <ul class="learn">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>O mercado de madeira nobre specialty</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Fundamentos de um empreendimento florestal</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>Do plantio à gestão: o modelo do IBF</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg>Comercialização da madeira</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Como funciona ============ -->
+<section class="section section--dark on-dark" id="como-funciona" aria-labelledby="como-title">
+  <div class="wrap">
+    <div class="how__head">
+      <div>
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="como-title">Nós plantamos e cuidamos da sua floresta. O resultado é seu.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="step reveal" style="--i:0"><span class="step__num">01</span><h3>Adquira seu lote</h3><p>A terra é sua, em uma de nossas fazendas em Minas Gerais.</p></li>
+      <li class="step reveal" style="--i:1"><span class="step__num">02</span><h3>Contrate sua floresta</h3><p>Plantio do Mogno Africano feito pela equipe técnica do IBF.</p></li>
+      <li class="step reveal" style="--i:2"><span class="step__num">03</span><h3>Nós cuidamos de tudo</h3><p>Prestamos serviços em todas as etapas do empreendimento.</p></li>
+      <li class="step reveal" style="--i:3"><span class="step__num">04</span><h3>Venda da madeira</h3><p>Ajudamos a promover a venda da madeira nobre no mercado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Quem vai conduzir ============ -->
+<section class="section host-sec" id="quem-conduz" aria-labelledby="host-title">
+  <div class="wrap host">
+    <figure class="host__media reveal">
+      <picture>
+        <source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/higino-aquino.webp" type="image/webp">
+        <img class="host__portrait" src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/higino-aquino.jpg" alt="Higino Aquino, fundador e diretor de desenvolvimento do IBF" loading="lazy" width="800" height="1000">
+      </picture>
+      <img class="host__inset" src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/higino-palco.webp" alt="Higino Aquino palestrando em uma edição anterior" loading="lazy" width="560" height="560">
+    </figure>
+
+    <div class="host__body reveal" style="--i:1">
+      <span class="eyebrow">Quem vai conduzir</span>
+      <h2 id="host-title" class="host__name">Higino Aquino</h2>
+      <p class="host__role">Fundador e diretor de desenvolvimento do IBF</p>
+
+      <div class="host__bio">
+        <p class="host__lead">Administrador de empresas, com mais de 14 anos de experiência no planejamento e na gestão de projetos florestais envolvendo espécies arbóreas nobres e nativas.</p>
+        <p>É também fundador e diretor da IFA (International Forest Alliance), sediada em Baden-Württemberg, na Alemanha, desde 2015. Pioneiro na pesquisa de micropropagação do Mogno Africano no Brasil, atua como coordenador de programas florestais e ministra cursos, treinamentos e palestras, presenciais e a distância, em todo o país.</p>
+        <p>Na Imersão, ele apresenta o mercado da madeira nobre specialty, os fundamentos de um empreendimento florestal e o modelo de atuação do IBF: do plantio e da gestão da floresta até o apoio à comercialização da madeira.</p>
+      </div>
+
+      <dl class="creds">
+        <div class="cred"><dt>+14 anos</dt><dd>em planejamento e gestão de projetos florestais</dd></div>
+        <div class="cred"><dt>Desde 2015</dt><dd>à frente da IFA, na Alemanha</dd></div>
+        <div class="cred"><dt>Pioneiro</dt><dd>na micropropagação do Mogno Africano no Brasil</dd></div>
+      </dl>
+
+      <div class="fairs">
+        <p class="fairs__title">Presença em feiras internacionais do setor</p>
+        <ul class="fairs__list">
+          <li>Maderália <span>Espanha</span></li>
+          <li>KWF <span>Alemanha</span></li>
+          <li>International Du Bois <span>França</span></li>
+          <li>Expoforest <span>Brasil</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Programação ============ -->
+<section class="section section--lavanda" id="programacao" aria-labelledby="prog-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Programação</span>
+      <h2 id="prog-title">Programação da 21ª edição</h2>
+      <p class="lead">Sujeito a modificações sem aviso prévio.</p>
+    </div>
+    <ol class="agenda">
+      <li class="slot slot--break reveal">
+        <p class="slot__time"><time datetime="2027-03-06T09:00">09h00</time></p>
+        <div class="slot__body">
+          <h3>Credenciamento e Welcome Coffee</h3>
+          <p>Chegue com antecedência para não perder nenhuma parte da programação.</p>
+          <p>Apresente seu voucher, impresso ou digital, retire seu kit participante, aproveite o welcome coffee e acomode-se no auditório.</p>
+        </div>
+      </li>
+      <li class="slot slot--talk reveal">
+        <p class="slot__time"><time datetime="2027-03-06T10:00">10h00</time></p>
+        <div class="slot__body">
+          <p class="slot__speaker"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/higino-aquino.webp" alt="" width="32" height="32" loading="lazy">Higino Aquino</p>
+          <h3 id="prog-1000">O mercado da madeira nobre e as oportunidades no Mogno Africano</h3>
+          <p>Uma abertura sobre o cenário da madeira nobre specialty, o papel do Mogno Africano nesse mercado e os principais fatores que influenciam a produção, a aplicação e a comercialização dessa espécie.</p>
+          <div class="slot__list">
+            <p class="slot__list-title">Você vai entender:</p>
+            <ul>
+              <li>O que caracteriza o mercado da madeira nobre specialty;</li>
+              <li>Por que o Mogno Africano é uma espécie relevante nesse segmento;</li>
+              <li>Como funcionam as etapas de plantio, manejo e comercialização;</li>
+              <li>Quais são os fundamentos de um empreendimento florestal.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="slot slot--break reveal">
+        <p class="slot__time"><time datetime="2027-03-06T12:00">12h00 às 13h30</time></p>
+        <div class="slot__body">
+          <h3>Almoço e networking</h3>
+          <p>Aproveite a pausa para conversar com outros participantes, trocar experiências e conhecer pessoas interessadas no universo florestal.</p>
+          <p class="slot__note">A refeição não está inclusa no valor do ingresso.</p>
+        </div>
+      </li>
+      <li class="slot slot--talk reveal">
+        <p class="slot__time"><time datetime="2027-03-06T13:30">13h30</time></p>
+        <div class="slot__body">
+          <p class="slot__speaker"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/higino-aquino.webp" alt="" width="32" height="32" loading="lazy">Higino Aquino</p>
+          <h3 id="prog-1330">Como funciona o empreendimento florestal do IBF</h3>
+          <p>Nesta etapa, a conversa avança para o modelo de atuação do IBF: como funciona a estruturação de um projeto florestal, quais serviços são realizados ao longo do ciclo da floresta e como ocorre o apoio à comercialização da madeira.</p>
+          <div class="slot__list">
+            <p class="slot__list-title">Você vai conhecer:</p>
+            <ul>
+              <li>O modelo “Você compra a terra. Nós plantamos, cuidamos e vendemos a madeira”;</li>
+              <li>A estrutura de propriedade rural registrada em nome do investidor;</li>
+              <li>A implantação e a gestão da floresta por engenheiros florestais;</li>
+              <li>As etapas operacionais do empreendimento;</li>
+              <li>O apoio do IBF na promoção da venda da madeira.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="slot slot--break reveal">
+        <p class="slot__time"><time datetime="2027-03-06T16:10">16h10</time></p>
+        <div class="slot__body">
+          <h3>Networking e espaço para dúvidas</h3>
+          <p>Aproveite o encerramento para conversar com os palestrantes, esclarecer dúvidas sobre o mercado florestal e conhecer melhor o modelo do IBF.</p>
+        </div>
+      </li>
+      <li class="slot slot--break slot--end reveal">
+        <p class="slot__time"><time datetime="2027-03-06T17:00">17h00</time></p>
+        <div class="slot__body">
+          <h3>Encerramento</h3>
+        </div>
+      </li>
+    </ol>
+    <div class="cta-row"><a class="btn" href="#inscricao" data-link="checkout" data-cta="programacao">Garantir minha vaga</a></div>
+  </div>
+</section>
+
+<!-- ============ Depoimentos ============ -->
+<section class="section section--quotes" aria-labelledby="dep-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Depoimentos</span>
+      <h2 id="dep-title">Conheça quem já faz parte</h2>
+    </div>
+    <ul class="quotes">
+      <li class="quote reveal" style="--i:0">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <p class="quote__title">A ideia é chegar a 25 hectares plantados.</p>
+        <p class="quote__text">Sou operador da bolsa de valores há muitos anos. Busquei uma opção mais segura e com menor risco para diversificar e o Mogno Africano foi a escolha.</p>
+        <div class="quote__who"><span class="quote__avatar" aria-hidden="true">FD</span><span><span class="quote__name">Felix D.</span><span class="quote__farm">Fazenda Áustria</span></span></div>
+      </li>
+      <li class="quote reveal" style="--i:1">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <p class="quote__title">A madeira é um material que vai se tornar cada vez mais escasso.</p>
+        <p class="quote__text">O que mais me atraiu foi a rentabilidade da operação e o fato de não ter oscilações como o mercado financeiro: é algo físico.</p>
+        <div class="quote__who"><span class="quote__avatar" aria-hidden="true">AB</span><span><span class="quote__name">André B.</span><span class="quote__farm">Fazenda Holanda</span></span></div>
+      </li>
+      <li class="quote reveal" style="--i:2">
+        <span class="quote__mark" aria-hidden="true">“</span>
+        <p class="quote__title">Escolhi o IBF pela segurança e confiança em tudo o que me foi apresentado.</p>
+        <p class="quote__text">Buscava opções para diversificar meus investimentos e vi no Mogno Africano a oportunidade de investir em algo que realmente vale.</p>
+        <div class="quote__who"><span class="quote__avatar" aria-hidden="true">GR</span><span><span class="quote__name">Gilberto R.</span><span class="quote__farm">Fazenda Inglaterra</span></span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Edições anteriores ============ -->
+<section class="section section--dark on-dark" id="edicoes" aria-labelledby="ed-title">
+  <div class="wrap editions">
+    <div class="reveal">
+      <div class="legacy">
+        <picture><source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/logo-workshop.webp" type="image/webp"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/logo-workshop.png" alt="Workshop do Mogno Africano" width="420" height="132" loading="lazy"></picture>
+        <p>20 edições como Workshop do Mogno Africano. A 21ª chega como Imersão.</p>
+      </div>
+      <span class="eyebrow">+20 edições</span>
+      <h2 id="ed-title">Conecte-se com quem entende de florestas</h2>
+      <p class="lead">Aperte o play e confira os melhores momentos da 20ª edição.</p>
+      <a class="btn" href="#inscricao" data-link="checkout" data-cta="edicoes">Quero participar da próxima</a>
+    </div>
+    <div class="reveal" style="--i:1">
+      <div class="video" data-video="afterMovie">
+        <div class="ph ph--dark"><span class="ph__label">Vídeo: After Movie da 20ª edição</span></div>
+        <button class="video__play" type="button" aria-label="Assistir ao After Movie da 20ª edição"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="eds" id="edicoes-anteriores">
+    <div class="wrap eds__head">
+      <h3 class="eds__title">Momentos das edições anteriores</h3>
+      <button class="gal__toggle" type="button" aria-pressed="false" aria-controls="gal-track"><span class="gal__toggle-txt">Pausar</span> galeria</button>
+    </div>
+    <div class="gal" data-gallery>
+    <ul class="gal__track" id="gal-track">
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/higino-palco-1800.webp" aria-label="Ampliar foto: Higino Aquino apresentando no palco para a plateia"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/higino-palco-640.webp" alt="Higino Aquino apresentando no palco para a plateia" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/plateia-1800.webp" aria-label="Ampliar foto: Participantes acompanhando uma palestra no auditório"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/plateia-640.webp" alt="Participantes acompanhando uma palestra no auditório" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/painel-1800.webp" aria-label="Ampliar foto: Painel com fundadores do IBF no palco do Workshop"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/painel-640.webp" alt="Painel com fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestrante-1800.webp" aria-label="Ampliar foto: Integrante da equipe do IBF falando ao público"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestrante-640.webp" alt="Integrante da equipe do IBF falando ao público" width="427" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/exposicao-1800.webp" aria-label="Ampliar foto: Exposição de produtos de Mogno Africano no espaço do evento"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/exposicao-640.webp" alt="Exposição de produtos de Mogno Africano no espaço do evento" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestra-1800.webp" aria-label="Ampliar foto: Palestra técnica sobre o planejamento das linhas de plantio com GPS"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestra-640.webp" alt="Palestra técnica sobre o planejamento das linhas de plantio com GPS" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/convidados-1800.webp" aria-label="Ampliar foto: Participante e integrante da organização do IBF em uma edição anterior"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/convidados-640.webp" alt="Participante e integrante da organização do IBF em uma edição anterior" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/fundadores-1800.webp" aria-label="Ampliar foto: Fundadores do IBF no palco do Workshop"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/fundadores-640.webp" alt="Fundadores do IBF no palco do Workshop" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/esferas-1800.webp" aria-label="Ampliar foto: Esferas torneadas em Mogno Africano com a marca do IBF"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/esferas-640.webp" alt="Esferas torneadas em Mogno Africano com a marca do IBF" width="1140" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestra-campo-1800.webp" aria-label="Ampliar foto: Palestra sobre a avaliação técnica da propriedade, com a plateia ao fundo"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/palestra-campo-640.webp" alt="Palestra sobre a avaliação técnica da propriedade, com a plateia ao fundo" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/kits-1800.webp" aria-label="Ampliar foto: Kits do participante com a marca do Workshop"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/kits-640.webp" alt="Kits do participante com a marca do Workshop" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/album-1800.webp" aria-label="Ampliar foto: Álbum com fotos das florestas e da colheita do Mogno Africano"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/album-640.webp" alt="Álbum com fotos das florestas e da colheita do Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
+        <li class="gal__item"><button class="gal__btn" type="button" data-full="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/tabuas-1800.webp" aria-label="Ampliar foto: Tábuas e utensílios produzidos em Mogno Africano"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/galeria/tabuas-640.webp" alt="Tábuas e utensílios produzidos em Mogno Africano" width="960" height="640" loading="lazy" decoding="async"></button></li>
+    </ul>
+    </div>
+    <div class="wrap">
+      <a class="eds__more" href="https://ibflorestas.com.br/imersao-do-investimento-em-mogno-africano-12-anos-de-workshops-e-o-convite-para-a-21a-edicao/" target="_blank" rel="noopener">Leia a história completa: 12 anos de Workshops →</a>
+    </div>
+    <dialog class="lightbox" aria-label="Foto ampliada">
+    <img class="lightbox__img" src="" alt="">
+    <button class="lightbox__close" type="button" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto anterior">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Próxima foto">›</button>
+  </dialog>
+  </div>
+</section>
+
+<!-- ============ Inscrições ============ -->
+<section class="section section--lavanda" id="inscricao" aria-labelledby="insc-title">
+  <div class="wrap tickets">
+    <div class="tickets__info">
+      <div class="reveal">
+        <span class="eyebrow">Inscrições abertas</span>
+        <h2 id="insc-title">Garanta sua vaga</h2>
+        <p class="lead">As vagas são limitadas. Garanta a sua e parcele o ingresso em até 3x sem juros.</p>
+      </div>
+      <div class="ticket reveal">
+        <div class="ticket__top on-dark">
+          <p class="ticket__lbl">Ingresso</p>
+          <p class="ticket__price" aria-label="R$ 900"><small>R$</small><span>900</span></p>
+          <p class="ticket__installments">ou em até 3x sem juros</p>
+        </div>
+        <div class="ticket__body">
+          <div class="bonus">
+            <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
+            <span><span class="bonus__lbl">Bônus exclusivo</span><span class="bonus__txt">R$ 15.000 na contratação da sua floresta</span></span>
+          </div>
+          <p class="includes__title">O ingresso inclui</p>
+          <ul class="includes">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso ao evento presencial</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Acesso aos slides após o evento</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Livro Mogno Africano</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kit participante</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Coffee break</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Certificado de 8 horas (sob solicitação)</li>
+          </ul>
+          <a class="btn btn--block ticket__buy" href="#inscricao" data-link="checkout" data-cta="ingresso">Garantir minha vaga · R$ 900</a>
+          <p class="ticket__secure" data-checkout-note>Pagamento seguro · parcele em até 3x sem juros</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal" style="--i:1">
+      <p class="form-card__title">Prefere falar com a equipe?</p>
+      <p class="form-card__note">Faça sua pré-inscrição. Nossa equipe entra em contato para tirar dúvidas, concluir a inscrição e confirmar o pagamento. Campos com <span class="req">*</span> são obrigatórios.</p>
+      <!-- Pré-inscrição: envia para a MESMA conversão da LP do RD (identificador "workshop").
+           Endereço, token e identificador ficam nos campos ocultos abaixo. -->
+      <form class="lead-form" id="lead-form" action="https://cta-redirect.rdstation.com/v2/conversions" method="post" target="rd-sink" novalidate>
+        <input type="hidden" name="token_rdstation" value="d0bf775f4608bb75e340d2d8615bd1b7">
+        <input type="hidden" name="conversion_identifier" value="workshop">
+        <input type="hidden" name="traffic_source" value="">
+        <input type="hidden" name="c_utmz" value="">
+        <input type="hidden" name="client_tracking_id" value="">
+
+        <div class="f">
+          <label for="f-nome">Nome <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-nome" name="name" type="text" autocomplete="name" required>
+          <p class="f__err" id="f-nome-err"></p>
+        </div>
+        <div class="f">
+          <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <p class="f__err" id="f-email-err"></p>
+        </div>
+        <div class="f-row">
+          <div class="f">
+            <label for="f-cel">Celular com DDD <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-cel" name="mobile_phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 99999-9999" required>
+            <p class="f__err" id="f-cel-err"></p>
+          </div>
+          <div class="f">
+            <label for="f-cpf">CPF <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-cpf" name="cf_cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" required>
+            <p class="f__err" id="f-cpf-err"></p>
+          </div>
+        </div>
+        <div class="f">
+          <label for="f-prof">Qual sua profissão? <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-prof" name="cf_profissao_ii" required>
+            <option value="">Selecione</option>
+            <option>Diretor</option><option>Advogado</option><option>Médico</option><option>Empresário</option>
+            <option>Microempreendedor</option><option>Produtor Rural</option><option>Engenheiro</option>
+            <option>Servidor Público</option><option>Desempregado</option><option>Outros</option>
+          </select>
+          <p class="f__err" id="f-prof-err"></p>
+        </div>
+        <div class="f">
+          <label for="f-end">Endereço completo para envio do livro <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-end" name="cf_endereco_completo_p_envio_do_livro" type="text" autocomplete="street-address" placeholder="Rua, nº, CEP, cidade/UF" required>
+          <p class="f__err" id="f-end-err"></p>
+        </div>
+
+        <!-- armadilha contra robôs (mesmos campos da LP do RD): pessoas não veem nem preenchem -->
+        <div class="hp" aria-hidden="true">
+          <input type="text" name="emP7yF13ld" tabindex="-1" autocomplete="off" value="">
+          <input type="text" name="sh0uldN07ch4ng3" tabindex="-1" autocomplete="off" value="should_not_change">
+        </div>
+
+        <button class="btn btn--block" type="submit">Enviar pré-inscrição</button>
+        <p class="f__err f__err--form" id="form-err" role="alert"></p>
+        <p class="form-legal">Ao enviar, você concorda com a <a href="/politicas-de-privacidade-workshop/">Política de privacidade</a>. Prefere falar com alguém? <a href="https://wa.me/5543988355056?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano." target="_blank" rel="noopener">Pré-inscrição pelo WhatsApp</a>.</p>
+      </form>
+      <iframe name="rd-sink" title="Envio do formulário" hidden tabindex="-1"></iframe>
+
+      <div class="success" id="form-success" tabindex="-1" hidden>
+        <div class="success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+        <p class="success__title">Pré-inscrição enviada!</p>
+        <p>Nossa equipe vai entrar em contato pelo celular informado para concluir a inscrição e confirmar o pagamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Dúvidas ============ -->
+<section class="section" id="duvidas" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 id="faq-title">Tire suas dúvidas</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Temas das perguntas">
+      <button class="tab" role="tab" id="tab-evento" aria-controls="faq-evento" aria-selected="true">Sobre o evento</button>
+      <button class="tab" role="tab" id="tab-invest" aria-controls="faq-invest" aria-selected="false" tabindex="-1">Sobre o investimento</button>
+    </div>
+
+    <div class="faq" id="faq-evento" role="tabpanel" aria-labelledby="tab-evento">
+      <details open>
+        <summary>Quais são os temas abordados no evento?</summary>
+        <div><p>O Workshop é um evento completo e aborda técnicas de plantio, lucratividade do empreendimento florestal, operações realizadas no empreendimento, aplicação e comercialização da madeira.</p></div>
+      </details>
+      <details>
+        <summary>Quando e onde vai acontecer?</summary>
+        <div><p>No dia 06 de março de 2027, no Espaço Seiva (auditório): Al. Rio Negro, 500, 3º andar, Bloco B, Alphaville Industrial, Barueri (SP), das 9h às 17h.</p></div>
+      </details>
+      <details>
+        <summary>Qual é a programação?</summary>
+        <div><p>O credenciamento começa às 9h e o encerramento é às 17h. Veja a <a href="#programacao">programação completa</a>.</p></div>
+      </details>
+      <details>
+        <summary>Como faço minha inscrição?</summary>
+        <div><p>Preencha a <a href="#inscricao">pré-inscrição aqui na página</a> ou fale com a nossa equipe pelo WhatsApp <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">(43) 98835-5056</a>.</p></div>
+      </details>
+      <details>
+        <summary>Como confirmo minha inscrição?</summary>
+        <div><p>Depois da pré-inscrição, nossa equipe entra em contato para concluir a inscrição e confirmar o pagamento. Em seguida você recebe o voucher por e-mail. Vale conferir a caixa de spam.</p></div>
+      </details>
+      <details>
+        <summary>O que está incluso no meu ingresso?</summary>
+        <div><p>Acesso a todas as palestras, material de apoio, kit participante, apresentações dos palestrantes, livro Mogno Africano, coffee break e certificado (sob solicitação). Quem participa também recebe um bônus de R$ 15.000 na contratação da sua floresta.</p></div>
+      </details>
+      <details>
+        <summary>Até quando posso comprar o ingresso?</summary>
+        <div><p>Até o dia do evento, enquanto houver vagas.</p></div>
+      </details>
+      <details>
+        <summary>Como funciona o check-in?</summary>
+        <div><p>Depois da compra, você recebe por e-mail o comprovante de inscrição. É só apresentá-lo, impresso ou no celular, no dia do evento.</p></div>
+      </details>
+      <details>
+        <summary>Vou ter certificado?</summary>
+        <div><p>Sim, um certificado de 8 horas. Peça pelo e-mail <a href="mailto:contato@ibflorestas.org.br">contato@ibflorestas.org.br</a> ou com o consultor que fez sua inscrição.</p></div>
+      </details>
+      <details>
+        <summary>Vou receber as apresentações?</summary>
+        <div><p>Sim. As apresentações são enviadas por e-mail em até 7 dias úteis após o evento.</p></div>
+      </details>
+      <details>
+        <summary>Não poderei comparecer. E agora?</summary>
+        <div><p>O cancelamento é gratuito até 1 dia antes do evento. Fale com a equipe pelo WhatsApp <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">(43) 98835-5056</a> ou com o consultor que fez sua inscrição.</p></div>
+      </details>
+      <details>
+        <summary>Com quem falo sobre outras dúvidas?</summary>
+        <div><p>Pelo e-mail <a href="mailto:contato@ibflorestas.org.br">contato@ibflorestas.org.br</a> ou pelo WhatsApp <a href="https://wa.me/5511985320039" target="_blank" rel="noopener">(11) 98532-0039</a>.</p></div>
+      </details>
+    </div>
+
+    <div class="faq" id="faq-invest" role="tabpanel" aria-labelledby="tab-invest" hidden>
+      <details>
+        <summary>O projeto é um condomínio?</summary>
+        <div><p>Não. São áreas plantadas na mesma região, mas cada proprietário tem total autonomia sobre a sua terra e a sua floresta.</p></div>
+      </details>
+      <details>
+        <summary>Com o IBF, eu sou dono da terra?</summary>
+        <div><p>Sim. A terra é sua e tem matrícula individual em cartório.</p></div>
+      </details>
+      <details>
+        <summary>Em nome de quem fica a terra?</summary>
+        <div><p>No seu nome, desde o início do projeto.</p></div>
+      </details>
+      <details>
+        <summary>Posso comprar a terra com sócios?</summary>
+        <div><p>Sim, como pessoa física ou por meio de uma empresa.</p></div>
+      </details>
+      <details>
+        <summary>Posso visitar a minha área?</summary>
+        <div><p>Sim, quando quiser e sem aviso prévio. Cada área tem acesso próprio pela estrada.</p></div>
+      </details>
+      <details>
+        <summary>Quem cuida dos cadastros obrigatórios da terra e da floresta?</summary>
+        <div><p>O IBF.</p></div>
+      </details>
+      <details>
+        <summary>Por que o investimento é maior no início?</summary>
+        <div><p>A floresta jovem exige mais cuidados nos primeiros anos. Depois, o trabalho diminui à medida que a floresta se torna mais autossuficiente.</p></div>
+      </details>
+      <details>
+        <summary>Existem outros custos?</summary>
+        <div><p>Os custos de transferência da terra e o ITR anual não estão incluídos. Se você vender a madeira beneficiada, há também os custos de colheita, transporte e beneficiamento. Se vender a floresta em pé, paga apenas os impostos no momento da venda.</p></div>
+      </details>
+      <details>
+        <summary>Preciso de um contador?</summary>
+        <div><p>Não. O IBF cuida de toda a contabilidade.</p></div>
+      </details>
+      <details>
+        <summary>Quem me ajuda com o imposto de renda?</summary>
+        <div><p>O IBF fornece as informações necessárias e ajuda no preenchimento da declaração anual.</p></div>
+      </details>
+      <details>
+        <summary>O IBF ajuda a vender a madeira?</summary>
+        <div><p>Sim, por meio de plataformas de comercialização próprias e de parceiros.</p></div>
+      </details>
+      <details>
+        <summary>Posso vender antes da colheita final?</summary>
+        <div><p>Sim. Você pode vender o ativo completo, terra e floresta, a qualquer momento.</p></div>
+      </details>
+      <details>
+        <summary>Por que o investimento não é regulado pela CVM?</summary>
+        <div><p>Porque não se trata de um valor mobiliário: você é dono direto da terra e das árvores, o que fica fora da regulação da CVM.</p></div>
+      </details>
+    </div>
+
+    <p class="faq__more">Ainda tem dúvidas? <a href="#" data-link="contato">Fale com a nossa equipe no WhatsApp</a></p>
+  </div>
+</section>
+
+<!-- ============ Local ============ -->
+<section class="section section--lavanda" id="local" aria-labelledby="local-title">
+  <div class="wrap place">
+    <div class="reveal">
+      <span class="eyebrow">Localização</span>
+      <h2 id="local-title">Espaço Seiva · Auditório</h2>
+      <address>Al. Rio Negro, 500, 3º andar, Bloco B<br>Alphaville Industrial, Barueri (SP)</address>
+      <p class="place__when">06 de março de 2027 · das 9h às 17h</p>
+      <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+Rio+Negro+500+Alphaville+Industrial+Barueri+SP" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+    <div class="map reveal" style="--i:1">
+      <iframe title="Mapa: Al. Rio Negro, 500, Alphaville, Barueri (SP)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Alameda+Rio+Negro+500+Alphaville+Industrial+Barueri+SP&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Rodapé ============ -->
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="signature">
+          <picture><source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/marca-imersao-compacta.webp" type="image/webp"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/marca-imersao-compacta.png" alt="Imersão do Investimento em Mogno Africano" width="1177" height="332" loading="lazy"></picture>
+          <span class="signature__div" aria-hidden="true"></span>
+          <picture><source srcset="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/logo-ibf.webp" type="image/webp"><img src="https://deboraribeiro-ibf.github.io/imersaomogno/assets/img/logo-ibf.png" alt="Instituto Brasileiro de Florestas" width="472" height="182" loading="lazy"></picture>
+        </div>
+        <p class="footer-org__lbl" style="margin-top:14px">Realização Instituto Brasileiro de Florestas</p>
+      </div>
+      <div>
+        <p class="footer-title">Navegue</p>
+        <ul class="footer-links">
+          <li><a href="#sobre">Sobre a Imersão</a></li>
+          <li><a href="#como-funciona">Como investir</a></li>
+          <li><a href="#programacao">Programação</a></li>
+          <li><a href="#edicoes-anteriores">Edições anteriores</a></li>
+          <li><a href="/politicas-de-privacidade-workshop/">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Sobre o IBF</p>
+        <p style="margin-top:0">Fundado em 2006, o IBF é líder em soluções florestais para produção de madeira nobre no Brasil.</p>
+      </div>
+      <div>
+        <p class="footer-title">Contato</p>
+        <p style="margin-top:0"><a href="mailto:contato@ibflorestas.org.br">contato@ibflorestas.org.br</a></p>
+      </div>
+    </div>
+    <p class="footer-bottom">© <span data-year>2026</span> Instituto Brasileiro de Florestas. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- CTA fixo no mobile -->
+<div class="sticky-cta" aria-hidden="true">
+  <a class="btn btn--block" href="#inscricao" data-link="checkout" data-cta="sticky" tabindex="-1">Garantir minha vaga</a>
+</div>
+</div>
+<script src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/4fccbb86-3234-4930-8ae4-4da2dcea557e-loader.js" async></script>
+<script src="https://deboraribeiro-ibf.github.io/imersaomogno/js/main.js?v=202612211529" defer></script>

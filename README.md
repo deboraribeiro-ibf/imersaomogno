@@ -47,6 +47,11 @@ O `index.html` chama `css/styles.css?v=…` e `js/main.js?v=…`. A cada mudanç
 
 No plano gratuito do GitHub, o Pages só publica repositórios **públicos**. Para repositório privado é preciso um plano pago (ou publicar pela Vercel/Netlify, que funcionam igual com este projeto).
 
+## Versão para o WordPress
+
+A pasta `wordpress/` tem o pacote para substituir a página atual do WordPress, com o passo a passo em `wordpress/LEIA-ME.md`.
+Depois de mudar `index.html` ou `css/styles.css`, rode `python3 wordpress/build.py`.
+
 ## Migração do domínio (hoje no WordPress)
 
 Quando o endereço definitivo for liberado:

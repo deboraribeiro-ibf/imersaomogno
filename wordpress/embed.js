@@ -34,7 +34,13 @@
     root.innerHTML = '<p style="padding:48px 24px;text-align:center;color:#fff;font:16px/1.5 sans-serif">' +
       'Não foi possível carregar a página agora. <a style="color:#fff" href="' + BASE + '">Abrir a página da Imersão</a></p>';
   }
+  // Só carrega arquivos destas origens. Qualquer outro endereço no conteúdo é ignorado.
+  var PERMITIDOS = [BASE, "https://fonts.googleapis.com/", "https://d335luupugsy2.cloudfront.net/js/loader-scripts/"];
+  function permitido(url) {
+    return typeof url === "string" && PERMITIDOS.some(function (p) { return url.indexOf(p) === 0; });
+  }
   function addCss(href) {
+    if (!permitido(href)) return Promise.resolve();
     return new Promise(function (ok) {
       var l = document.createElement("link");
       l.rel = "stylesheet"; l.href = href;
@@ -90,7 +96,7 @@
       return addCss(lp.getAttribute("data-css")).then(function () {
         root.replaceWith(tpl.content);
         limparTema(document.getElementById("imersao-lp"));
-        (lp.getAttribute("data-js") || "").split(" ").filter(Boolean).forEach(function (src) {
+        (lp.getAttribute("data-js") || "").split(" ").filter(permitido).forEach(function (src) {
           var s = document.createElement("script");
           s.src = src; s.async = false;            // mantém a ordem
           document.body.appendChild(s);

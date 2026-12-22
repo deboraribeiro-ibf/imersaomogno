@@ -67,3 +67,10 @@ Quando o endereço definitivo for liberado:
 3. Em Settings → Pages, informar o domínio, aguardar a verificação e marcar **Enforce HTTPS**.
 4. Remover a linha `<meta name="robots" content="noindex, nofollow">` do `index.html` e preencher a `og:image` com o domínio final.
 5. Se a URL antiga do WordPress tinha outro caminho (ex.: `/workshop-mogno`), criar um redirecionamento 301 no WordPress para o novo endereço antes de desligar a página antiga.
+
+## Segurança
+
+- O checkout só aceita endereço `https://` da Lastlink (lastlink.com e subdomínios). Outro endereço é ignorado e os botões ficam inativos.
+- O `wordpress/embed.js` só carrega CSS e JS do próprio GitHub Pages, do Google Fonts e do loader do RD Station.
+- O formulário envia direto ao RD Station por HTTPS. Nenhum dado pessoal (CPF, endereço, telefone, e-mail) vai para o dataLayer/GTM.
+- Quem pode publicar neste repositório controla a home do site. Mantenha a verificação em duas etapas ativa na conta do GitHub e poucos colaboradores com acesso de escrita.

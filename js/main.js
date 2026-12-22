@@ -27,6 +27,15 @@ const CONFIG = {
   $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 
   /* ---------- Links configuráveis ---------- */
+  // Proteção: o checkout só aceita endereço https da Lastlink. Qualquer outro fica como "sem link".
+  const checkoutSeguro = url => {
+    try { const u = new URL(url); return u.protocol === "https:" && /(^|\.)lastlink\.com$/.test(u.hostname); }
+    catch { return false; }
+  };
+  if (CONFIG.links.checkout.url && !checkoutSeguro(CONFIG.links.checkout.url)) {
+    console.warn("Link de checkout ignorado: use um endereço https da Lastlink.");
+    CONFIG.links.checkout.url = "";
+  }
   // Sem link da Lastlink: botões de compra ficam inativos (visíveis, sem clique)
   if (!CONFIG.links.checkout.url) {
     $$('[data-link="checkout"]').forEach(a => {

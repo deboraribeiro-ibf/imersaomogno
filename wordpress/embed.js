@@ -43,6 +43,42 @@
     });
   }
 
+  // Esconde tudo do tema que fica fora da LP (cabeçalho, título, menus, rodapé), sem depender das classes do tema,
+  // e libera os blocos em volta dela para o cabeçalho fixo e as animações funcionarem.
+  // Ficam: a barra do administrador e botões flutuantes pequenos (ex.: widget de WhatsApp do site).
+  function flutuantePequeno(el) {
+    var cs = getComputedStyle(el);
+    if (cs.position !== "fixed") return false;
+    var r = el.getBoundingClientRect();
+    return r.width < innerWidth * 0.6 && r.height < innerHeight * 0.6;
+  }
+  function limparTema(lp) {
+    if (!lp) return;
+    var el = lp;
+    while (el.parentElement && el !== document.body) {
+      var pai = el.parentElement;
+      Array.prototype.forEach.call(pai.children, function (irmao) {
+        if (irmao === el) return;
+        var tag = irmao.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || tag === "NOSCRIPT" || tag === "TEMPLATE") return;
+        if (irmao.id === "wpadminbar" || flutuantePequeno(irmao)) return;
+        irmao.setAttribute("data-imersao-oculto", "");
+        irmao.style.setProperty("display", "none", "important");
+      });
+      if (pai !== document.body) {
+        ["padding", "margin", "border", "transform", "filter"].forEach(function (p) { pai.style.setProperty(p, p === "transform" || p === "filter" ? "none" : "0", "important"); });
+        pai.style.setProperty("max-width", "none", "important");
+        pai.style.setProperty("width", "auto", "important");
+        pai.style.setProperty("overflow", "visible", "important");   // position:sticky precisa disso
+        pai.style.setProperty("float", "none", "important");
+        pai.style.setProperty("background", "transparent", "important");
+      }
+      el = pai;
+    }
+    document.body.style.setProperty("overflow-x", "visible", "important");
+    document.body.style.setProperty("padding-top", "0", "important");
+  }
+
   fetch(BASE + "wordpress/conteudo.html", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (html) {
@@ -53,6 +89,7 @@
       addCss(lp.getAttribute("data-fonts"));
       return addCss(lp.getAttribute("data-css")).then(function () {
         root.replaceWith(tpl.content);
+        limparTema(document.getElementById("imersao-lp"));
         (lp.getAttribute("data-js") || "").split(" ").filter(Boolean).forEach(function (src) {
           var s = document.createElement("script");
           s.src = src; s.async = false;            // mantém a ordem

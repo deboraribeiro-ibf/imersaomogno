@@ -94,7 +94,16 @@ bleed = f"""
 /* a LP ocupa a largura toda, mesmo dentro da coluna de conteúdo do tema */
 {SCOPE}{{position:relative;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}}
 """
-(ROOT / "wordpress/styles-wp.css").write_text(guard + scope_block(css) + bleed)
+# no <html> a variável --header-h não existe (ela vive em #imersao-lp): usa o valor fixo
+corpo = scope_block(css).replace("scroll-padding-top:calc(var(--header-h) + 12px)", "scroll-padding-top:76px")
+# barra do administrador do WordPress (só aparece para quem está logado)
+bleed += f"""
+html:has(body.admin-bar){{scroll-padding-top:108px}}
+.admin-bar {SCOPE} .site-header{{top:32px}}
+@media (max-width:782px){{html:has(body.admin-bar){{scroll-padding-top:122px}}.admin-bar {SCOPE} .site-header{{top:46px}}}}
+@media (max-width:600px){{.admin-bar {SCOPE} .site-header{{top:0}}}}
+"""
+(ROOT / "wordpress/styles-wp.css").write_text(guard + corpo + bleed)
 
 # ---------------------------------------------------------------- HTML
 src = (ROOT / "index.html").read_text()

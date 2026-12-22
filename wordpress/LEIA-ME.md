@@ -1,5 +1,20 @@
 # LP da Imersão no WordPress
 
+## Jeito recomendado: carregador (2 linhas)
+
+Num bloco **HTML personalizado**, numa página com modelo em branco, cole só:
+
+```html
+<div id="imersao-lp-root"></div>
+<script src="https://deboraribeiro-ibf.github.io/imersaomogno/wordpress/embed.js"></script>
+```
+
+O `embed.js` busca `wordpress/conteudo.html` no GitHub, carrega o CSS e monta a página. Assim, **qualquer**
+mudança publicada no GitHub (texto, visual, imagens) aparece no WordPress sozinha. Depois de mudar
+`index.html` ou `css/styles.css`, rode `python3 wordpress/build.py` e publique.
+
+## Alternativa: HTML completo
+
 O código continua no GitHub. O WordPress só mostra a página: estilos, scripts e imagens são carregados de
 `https://deboraribeiro-ibf.github.io/imersaomogno/`. Por isso, ajustes de visual, imagens e comportamento
 feitos no GitHub chegam ao WordPress sozinhos. Mudança de **texto** pede colar o HTML de novo (passo 4).

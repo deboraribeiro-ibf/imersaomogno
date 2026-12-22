@@ -137,4 +137,11 @@ html = f"""<!-- ================================================================
 {chr(10).join(scripts)}
 """
 (ROOT / "wordpress/pagina-imersao.html").write_text(html)
+
+# Conteúdo puro (sem <script> e <link>), que o embed.js busca e injeta na página do WordPress.
+# O endereço do CSS e dos scripts vai em atributos, para o carregador saber o que carregar e em que ordem.
+js_srcs = [re.search(r'src="([^"]+)"', s).group(1) for s in scripts]
+conteudo = (f'<div id="imersao-lp" data-css="{BASE}wordpress/styles-wp.css?v={ver}" '
+            f'data-fonts="{fonts}" data-js="{" ".join(js_srcs)}">\n{body.strip()}\n</div>\n')
+(ROOT / "wordpress/conteudo.html").write_text(conteudo)
 print("ok:", len(html), "bytes de HTML,", (ROOT / "wordpress/styles-wp.css").stat().st_size, "bytes de CSS")

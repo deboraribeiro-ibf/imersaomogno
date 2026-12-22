@@ -246,7 +246,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px
 @media (min-width:900px){#imersao-lp .editions{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 #imersao-lp .editions .btn{margin-top:28px}
 #imersao-lp .legacy{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--linha-clara)}
-#imersao-lp .legacy img{height:40px;width:auto;flex:none}
+#imersao-lp .legacy picture{flex:none}
+#imersao-lp .legacy img{height:40px;width:auto;max-width:none}
 #imersao-lp .legacy p{font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.75);max-width:30ch}
 #imersao-lp .eds{margin-top:clamp(48px, 7vw, 80px)}
 #imersao-lp .eds__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding-top:28px;background:linear-gradient(var(--linha-clara), var(--linha-clara)) var(--gutter) 0/calc(100% - 2*var(--gutter)) 1px no-repeat}

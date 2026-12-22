@@ -278,7 +278,8 @@ strong,b{font-weight:700}
 
 /* Transição Workshop → Imersão */
 .legacy{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--linha-clara)}
-.legacy img{height:40px;width:auto;flex:none}
+.legacy picture{flex:none}
+.legacy img{height:40px;width:auto;max-width:none}
 .legacy p{font-size:.84rem;line-height:1.45;color:rgba(255,255,255,.75);max-width:30ch}
 
 /* Edições anteriores: galeria de fotos dentro da seção escura */

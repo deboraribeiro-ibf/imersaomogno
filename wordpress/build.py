@@ -122,8 +122,6 @@ def absol(m):
 
 
 body = re.sub(r'\b(src|href|srcset|data-full)=(["\'])([^"\']*)\2', absol, body)
-# a política de privacidade no WordPress é a página do próprio site
-body = body.replace(f'{BASE}politica-de-privacidade.html', "/politicas-de-privacidade-workshop/")
 scripts = [re.sub(r'src="(?!https?:)([^"]+)"', lambda m: f'src="{BASE}{m.group(1)}"', s) for s in scripts]
 ver = re.search(r"css/styles\.css\?v=(\d+)", src).group(1)
 fonts = re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">', src).group(1)

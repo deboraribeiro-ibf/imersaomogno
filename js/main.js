@@ -5,7 +5,7 @@
 const CONFIG = {
   // Links dos botões (deixe "" enquanto não existirem: o botão cai na âncora indicada)
   links: {
-    checkout:  { url: "", sameTab: true },  // Lastlink: link do checkout. Vazio = botões de compra inativos
+    checkout:  { url: "", sameTab: true },  // Eventbrite: link da página do evento/ingresso. Vazio = botões de compra inativos
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
     contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
@@ -40,16 +40,16 @@ const CONFIG = {
   $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 
   /* ---------- Links configuráveis ---------- */
-  // Proteção: o checkout só aceita endereço https da Lastlink. Qualquer outro fica como "sem link".
+  // Proteção: o checkout só aceita endereço https da Eventbrite (.com ou .com.br). Qualquer outro fica como "sem link".
   const checkoutSeguro = url => {
-    try { const u = new URL(url); return u.protocol === "https:" && /(^|\.)lastlink\.com$/.test(u.hostname); }
+    try { const u = new URL(url); return u.protocol === "https:" && /(^|\.)eventbrite\.com(\.br)?$/.test(u.hostname); }
     catch { return false; }
   };
   if (CONFIG.links.checkout.url && !checkoutSeguro(CONFIG.links.checkout.url)) {
-    console.warn("Link de checkout ignorado: use um endereço https da Lastlink.");
+    console.warn("Link de checkout ignorado: use um endereço https da Eventbrite.");
     CONFIG.links.checkout.url = "";
   }
-  // Sem link da Lastlink: botões de compra ficam inativos (visíveis, sem clique)
+  // Sem link da Eventbrite: botões de compra ficam inativos (visíveis, sem clique)
   if (!CONFIG.links.checkout.url) {
     $$('[data-link="checkout"]').forEach(a => {
       a.removeAttribute("href");

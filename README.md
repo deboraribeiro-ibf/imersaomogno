@@ -7,7 +7,7 @@ Site estático, sem build e sem dependências: HTML, CSS e JS puros.
 index.html                  página principal
 politica-de-privacidade.html
 css/styles.css              tokens no topo (cores, fontes, espaçamentos)
-js/main.js                  CONFIG no topo: checkout (Lastlink), contato e IDs dos vídeos
+js/main.js                  CONFIG no topo: checkout (Eventbrite), contato e IDs dos vídeos
 assets/img/                 fotos (hero, plateia, Higino, logo, og.jpg)
 .nojekyll                   evita o processamento Jekyll do GitHub Pages
 ```
@@ -33,7 +33,7 @@ Já migrado da página atual (WordPress): pré-inscrição (RD), simulador, What
 
 - [ ] Prévia de compartilhamento e SEO da home no WordPress: precisa de plugin de SEO (pedido ao administrador)
 - [ ] Teste real do formulário de pré-inscrição (conferir lead na conversão "workshop" do RD)
-- [ ] Link do checkout da Lastlink em `CONFIG.links.checkout.url` (js/main.js). Vazio: botões de compra inativos e sem barra fixa no celular
+- [ ] Link do evento na Eventbrite em `CONFIG.links.checkout.url` (js/main.js). Vazio: botões de compra inativos e sem barra fixa no celular
 
 ## Cache dos navegadores
 
@@ -70,7 +70,7 @@ Quando o endereço definitivo for liberado:
 
 ## Segurança
 
-- O checkout só aceita endereço `https://` da Lastlink (lastlink.com e subdomínios). Outro endereço é ignorado e os botões ficam inativos.
+- O checkout só aceita endereço `https://` da Eventbrite (eventbrite.com, eventbrite.com.br e subdomínios). Outro endereço é ignorado e os botões ficam inativos.
 - O `wordpress/embed.js` só carrega CSS e JS do próprio GitHub Pages, do Google Fonts e do loader do RD Station.
 - O formulário envia direto ao RD Station por HTTPS. Nenhum dado pessoal (CPF, endereço, telefone, e-mail) vai para o dataLayer/GTM.
 - Quem pode publicar neste repositório controla a home do site. Mantenha a verificação em duas etapas ativa na conta do GitHub e poucos colaboradores com acesso de escrita.
@@ -84,7 +84,7 @@ Todo evento leva `local` (dobra onde aconteceu: cabecalho, topo, sobre, programa
 | Evento | Quando | Parâmetros | Sugestão no GA4 / Meta |
 |---|---|---|---|
 | `pre_inscricao_enviada` | RD confirmou o envio do formulário | form_id | GA4 `generate_lead` (evento-chave) · Meta `Lead` |
-| `clique_checkout` | clique em botão de compra (quando houver link Lastlink) | cta, value 900, currency BRL | GA4 `begin_checkout` · Meta `InitiateCheckout` |
+| `clique_checkout` | clique em botão de compra (quando houver link da Eventbrite) | cta, value 900, currency BRL | GA4 `begin_checkout` · Meta `InitiateCheckout` |
 | `formulario_iniciado` | primeiro clique/foco no formulário | form_id | GA4 `form_start` |
 | `formulario_erro` | tentou enviar com campo inválido | form_id, campos (nomes, sem valores) | GA4 `form_erro` |
 | `clique_whatsapp` | clique em qualquer link de WhatsApp | numero | GA4 `clique_whatsapp` · Meta `Contact` |
@@ -95,4 +95,4 @@ Todo evento leva `local` (dobra onde aconteceu: cabecalho, topo, sobre, programa
 | `faq_aberta` | pergunta do FAQ aberta (uma vez por pergunta) | pergunta, aba | GA4 `faq_aberta` |
 | `secao_visualizada` | dobra apareceu na tela (uma vez cada) | secao | GA4 `secao_visualizada` |
 
-A compra acontece na Lastlink: o evento de compra (Purchase) precisa ser configurado lá.
+A compra acontece na Eventbrite: o evento de compra é registrado pelos pixels cadastrados no painel do evento (Marketing > Pixels de rastreamento): Meta Pixel 612015135880699 e GA4 G-EGM4X1SG2F.

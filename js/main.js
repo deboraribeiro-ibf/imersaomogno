@@ -23,6 +23,19 @@ const CONFIG = {
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Eventos para o Google Tag Manager (dataLayer) ----------
+     Todos os eventos levam "local": a dobra onde a ação aconteceu (topo, sobre, inscricao, cabecalho, rodape…).
+     Nenhum dado pessoal vai para o dataLayer. A lista completa está no README (seção Eventos). */
+  const track = (event, params = {}) => (window.dataLayer = window.dataLayer || []).push({ event, ...params });
+  const localDe = el => {
+    if (el.closest(".site-header")) return "cabecalho";
+    if (el.closest(".site-footer")) return "rodape";
+    if (el.closest(".sticky-cta")) return "barra_fixa";
+    const sec = el.closest("section[id]");
+    if (sec) return sec.id;
+    return el.closest(".section--stats") ? "numeros" : el.closest(".section--quotes") ? "depoimentos" : "pagina";
+  };
+
   /* ---------- Ano no rodapé ---------- */
   $$("[data-year]").forEach(el => (el.textContent = new Date().getFullYear()));
 
@@ -57,7 +70,7 @@ const CONFIG = {
       a.href = cfg.url;
       if (/^https?:/.test(cfg.url) && !cfg.sameTab) { a.target = "_blank"; a.rel = "noopener"; }
       if (a.dataset.link === "checkout") a.addEventListener("click", () =>
-        (window.dataLayer = window.dataLayer || []).push({ event: "clique_checkout", cta: a.dataset.cta || "" }));
+        track("clique_checkout", { cta: a.dataset.cta || "", local: localDe(a), value: 900, currency: "BRL" }));
     } else {
       a.href = cfg.fallback;
     }
@@ -112,6 +125,7 @@ const CONFIG = {
       if (msg) el.setAttribute("aria-describedby", err.id); else el.removeAttribute("aria-describedby");
       return !msg;
     };
+    form.addEventListener("focusin", () => track("formulario_iniciado", { form_id: "imersao_workshop" }), { once: true });
     Object.keys(regras).forEach(n => form.elements[n].addEventListener("blur", e => { if (e.target.value) checar(e.target); }));
 
     // origem do lead (cookies do código de monitoramento do RD), como na LP do RD
@@ -128,7 +142,10 @@ const CONFIG = {
       formErr.textContent = "";
       const campos = Object.keys(regras).map(n => form.elements[n]);
       const invalidos = campos.filter(el => !checar(el));
-      if (invalidos.length) { invalidos[0].focus(); return; }
+      if (invalidos.length) {
+        track("formulario_erro", { form_id: "imersao_workshop", campos: invalidos.map(el => el.name).join(",") });
+        invalidos[0].focus(); return;
+      }
       if (enviando) return;
       enviando = true;
       const btn = form.querySelector('button[type="submit"]');
@@ -140,7 +157,7 @@ const CONFIG = {
       let terminou = false;
       const concluir = () => {
         if (terminou) return; terminou = true;
-        (window.dataLayer = window.dataLayer || []).push({ event: "pre_inscricao_enviada", form_id: "imersao_workshop" });
+        track("pre_inscricao_enviada", { form_id: "imersao_workshop", local: "inscricao" });
         form.hidden = true; ok.hidden = false; ok.focus();
       };
       sink.addEventListener("load", concluir, { once: true });
@@ -176,7 +193,10 @@ const CONFIG = {
       f.allowFullscreen = true;
       box.replaceChildren(f);
     };
-    $(".video__play", box).addEventListener("click", () => tocar(false));
+    $(".video__play", box).addEventListener("click", () => {
+      track("video_play", { video: box.dataset.video, local: localDe(box) });
+      tocar(false);
+    });
     // vídeo da hero: começa sozinho depois que a página carrega (menos para quem pede menos movimento)
     if (box.hasAttribute("data-autoplay") && !reduceMotion) {
       const iniciar = () => setTimeout(() => { if (box.querySelector(".video__play")) tocar(true); }, 600);
@@ -243,14 +263,14 @@ const CONFIG = {
   /* ---------- Galeria: faixa contínua + foto ampliada ---------- */
   const gal = $("[data-gallery]");
   if (gal) {
-    const track = $(".gal__track", gal);
-    const originals = $$(".gal__item", track);
+    const trilho = $(".gal__track", gal);
+    const originals = $$(".gal__item", trilho);
     // duplica as fotos para o movimento não ter emenda; a cópia fica fora da leitura e do Tab
     originals.forEach(li => {
       const c = li.cloneNode(true);
       c.setAttribute("aria-hidden", "true");
       $("button", c).tabIndex = -1;
-      track.append(c);
+      trilho.append(c);
     });
     const toggle = $(".gal__toggle");
     toggle?.addEventListener("click", () => {
@@ -268,8 +288,9 @@ const CONFIG = {
       big.src = b.dataset.full;
       big.alt = $("img", b).alt;
     };
-    $$(".gal__btn", track).forEach((b, i) => b.addEventListener("click", () => {
+    $$(".gal__btn", trilho).forEach((b, i) => b.addEventListener("click", () => {
       show(i % originals.length);
+      track("galeria_foto_aberta", { foto: i % originals.length + 1, local: "edicoes" });
       dlg.showModal();
     }));
     $(".lightbox__close", dlg).addEventListener("click", () => dlg.close());
@@ -280,6 +301,35 @@ const CONFIG = {
       if (e.key === "ArrowRight") show(idx + 1);
       if (e.key === "ArrowLeft") show(idx - 1);
     });
+  }
+
+  /* ---------- Cliques: WhatsApp, menu e links externos ---------- */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.dataset.link === "checkout") return;
+    const href = a.getAttribute("href");
+    if (/wa\.me\//.test(href)) track("clique_whatsapp", { local: localDe(a), numero: href.match(/wa\.me\/(\d+)/)?.[1] || "" });
+    else if (href.startsWith("#")) track("clique_menu", { destino: href.slice(1) || "topo", local: localDe(a) });
+    else if (/^https?:/.test(href) && new URL(href).hostname !== location.hostname)
+      track("clique_link_externo", { url: href.split("?")[0], local: localDe(a) });
+  });
+
+  /* ---------- FAQ: pergunta aberta ---------- */
+  $$("#duvidas details").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open && !d.dataset.vista) {
+      d.dataset.vista = "1";
+      track("faq_aberta", { pergunta: $("summary", d).textContent.trim().slice(0, 100), aba: d.closest('[role="tabpanel"]')?.id || "" });
+    }
+  }));
+
+  /* ---------- Dobras vistas (uma vez cada): mostra até onde a pessoa chegou ---------- */
+  if ("IntersectionObserver" in window) {
+    const vistas = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      track("secao_visualizada", { secao: e.target.id });
+      vistas.unobserve(e.target);
+    }), { threshold: 0.35 });
+    $$("section[id]").forEach(s => vistas.observe(s));
   }
 
   /* ---------- Entradas suaves ---------- */

@@ -74,3 +74,24 @@ Quando o endereço definitivo for liberado:
 - O `wordpress/embed.js` só carrega CSS e JS do próprio GitHub Pages, do Google Fonts e do loader do RD Station.
 - O formulário envia direto ao RD Station por HTTPS. Nenhum dado pessoal (CPF, endereço, telefone, e-mail) vai para o dataLayer/GTM.
 - Quem pode publicar neste repositório controla a home do site. Mantenha a verificação em duas etapas ativa na conta do GitHub e poucos colaboradores com acesso de escrita.
+
+## Eventos (dataLayer → GTM-NHG355N)
+
+O GTM é carregado pelo tema do WordPress (Divi > Integração), uma vez só. A LP só envia eventos para o `dataLayer`.
+Todo evento leva `local` (dobra onde aconteceu: cabecalho, topo, sobre, programacao, edicoes, inscricao, duvidas, local, rodape, barra_fixa).
+
+| Evento | Quando | Parâmetros | Sugestão no GA4 / Meta |
+|---|---|---|---|
+| `pre_inscricao_enviada` | RD confirmou o envio do formulário | form_id | GA4 `generate_lead` (evento-chave) · Meta `Lead` |
+| `clique_checkout` | clique em botão de compra (quando houver link Lastlink) | cta, value 900, currency BRL | GA4 `begin_checkout` · Meta `InitiateCheckout` |
+| `formulario_iniciado` | primeiro clique/foco no formulário | form_id | GA4 `form_start` |
+| `formulario_erro` | tentou enviar com campo inválido | form_id, campos (nomes, sem valores) | GA4 `form_erro` |
+| `clique_whatsapp` | clique em qualquer link de WhatsApp | numero | GA4 `clique_whatsapp` · Meta `Contact` |
+| `clique_menu` | clique em âncora (menu, botões internos) | destino | GA4 `clique_menu` |
+| `clique_link_externo` | link para outro site (blog, mapa) | url | GA4 `clique_link_externo` |
+| `video_play` | play no vídeo pelo visitante (a hero começa sozinha e não conta) | video | GA4 `video_play` |
+| `galeria_foto_aberta` | foto da galeria ampliada | foto | GA4 `galeria_foto_aberta` |
+| `faq_aberta` | pergunta do FAQ aberta (uma vez por pergunta) | pergunta, aba | GA4 `faq_aberta` |
+| `secao_visualizada` | dobra apareceu na tela (uma vez cada) | secao | GA4 `secao_visualizada` |
+
+A compra acontece na Lastlink: o evento de compra (Purchase) precisa ser configurado lá.

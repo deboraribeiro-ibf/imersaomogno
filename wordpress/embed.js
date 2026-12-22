@@ -10,6 +10,23 @@
   var root = document.getElementById("imersao-lp-root");
   if (!root) return;
   document.documentElement.classList.add("js");
+
+  // Esconde, só nesta página, o título, o cabeçalho e o rodapé do tema (Divi e temas de blocos).
+  // Entra antes de tudo para o título não piscar na tela.
+  var guarda = document.createElement("style");
+  guarda.id = "imersao-lp-tema";
+  guarda.textContent = [
+    ".entry-title,.main_title,.et_pb_post_title,.page-title,.wp-block-post-title,",
+    "#main-header,#top-header,#et-top-navigation,#main-footer,#footer-bottom,#sidebar,",
+    "header.wp-block-template-part,footer.wp-block-template-part,.site-header:not(#imersao-lp .site-header),",
+    ".site-footer:not(#imersao-lp .site-footer){display:none!important}",
+    "#page-container{padding-top:0!important;margin-top:0!important}",
+    "#main-content,#main-content .container,#left-area,#content-area,article.page,.entry-content,",
+    ".wp-site-blocks,.wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}",
+    "#main-content .container:before{display:none!important}",
+    "#main-content{background:transparent!important}"
+  ].join("");
+  document.head.appendChild(guarda);
   root.style.minHeight = "100vh";
   root.style.background = "#22243D";
 

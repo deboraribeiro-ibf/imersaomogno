@@ -71,7 +71,7 @@
         if (irmao === el) return;
         var tag = irmao.tagName;
         if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || tag === "NOSCRIPT" || tag === "TEMPLATE") return;
-        if (irmao.id === "wpadminbar" || flutuantePequeno(irmao)) return;
+        if (irmao.id === "wpadminbar" || irmao.classList.contains("ck") || flutuantePequeno(irmao)) return;   // .ck: aviso de cookies
         irmao.setAttribute("data-imersao-oculto", "");
         irmao.style.setProperty("display", "none", "important");
       });
@@ -100,7 +100,16 @@
       return addCss(lp.getAttribute("data-css")).then(function () {
         root.replaceWith(tpl.content);
         limparTema(document.getElementById("imersao-lp"));
+        // Com o aviso de cookies ativo (wordpress/medicao.js), o RD Station só carrega por ele, depois do aceite
+        var comAviso = !!window.IBF_MEDICAO;
+        var lista = document.querySelector("#imersao-lp .site-footer .footer-links");
+        if (comAviso && lista) {
+          var li = document.createElement("li"), pref = document.createElement("a");
+          pref.href = "#"; pref.setAttribute("data-cookies", ""); pref.textContent = "Preferências de cookies";
+          li.appendChild(pref); lista.appendChild(li);
+        }
         (lp.getAttribute("data-js") || "").split(" ").filter(permitido).forEach(function (src) {
+          if (comAviso && src === window.IBF_MEDICAO.rd) return;
           var s = document.createElement("script");
           s.src = src; s.async = false;            // mantém a ordem
           document.body.appendChild(s);

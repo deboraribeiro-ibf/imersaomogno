@@ -39,6 +39,20 @@ feitos no GitHub chegam ao WordPress sozinhos. Mudança de **texto** pede colar 
 Na raiz do repositório: `python3 wordpress/build.py`. Ele gera de novo `pagina-imersao.html` e `styles-wp.css`.
 Se só o visual mudou, publicar no GitHub basta. Se o texto mudou, cole o novo `pagina-imersao.html` no WordPress.
 
+## Aviso de cookies e medição
+
+`wordpress/medicao.js` mostra o aviso e só depois do aceite carrega Google Tag Manager, Pixel da Meta e RD Station.
+Vale para o site todo. Fica em **Divi › Opções do Tema › Integração**, no campo do `<head>`:
+
+```html
+<script src="https://deboraribeiro-ibf.github.io/imersaomogno/wordpress/medicao.js"></script>
+```
+
+- Não recoloque o código do GTM nem o do Pixel nesses campos: eles voltariam a carregar sem permissão.
+- Sem essa linha no Divi, o aviso não aparece e o RD Station carrega como antes.
+- IDs e número do WhatsApp flutuante ficam no topo do `medicao.js`.
+- Quem aceita só anúncios: o GA4 pode receber sinais sem cookies (modo de consentimento do Google).
+
 ## Diferenças da versão WordPress
 
 - Todos os estilos ficam presos a `#imersao-lp`, para o tema não interferir.

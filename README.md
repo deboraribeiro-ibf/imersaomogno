@@ -77,7 +77,7 @@ Quando o endereço definitivo for liberado:
 
 ## Eventos (dataLayer → GTM-NHG355N)
 
-O GTM é carregado pelo tema do WordPress (Divi > Integração), uma vez só. A LP só envia eventos para o `dataLayer`. A cópia do GitHub Pages não carrega GTM, para as visitas de teste não entrarem no GA4.
+O GTM e o Pixel da Meta são carregados por `wordpress/medicao.js` (colado em Divi > Integração), só depois do aceite no aviso de cookies. A LP só envia eventos para o `dataLayer`. A cópia do GitHub Pages não carrega GTM, para as visitas de teste não entrarem no GA4.
 Configuração no GTM: arquivo de importação `GTM-importacao-imersao-eventos.json` (GA4 G-EGM4X1SG2F + Meta), gatilhos só em workshopmognoafricano.org.br.
 Todo evento leva `local` (dobra onde aconteceu: cabecalho, topo, sobre, programacao, edicoes, inscricao, duvidas, local, rodape, barra_fixa).
 

@@ -11,6 +11,10 @@
   if (!root) return;
   document.documentElement.classList.add("js");
 
+  // O tema (Divi) bloqueia o zoom no celular. Libera, para quem precisa ampliar o texto.
+  var vp = document.querySelector('meta[name="viewport"]');
+  if (vp) vp.setAttribute("content", "width=device-width, initial-scale=1");
+
   // Esconde, só nesta página, o título, o cabeçalho e o rodapé do tema (Divi e temas de blocos).
   // Entra antes de tudo para o título não piscar na tela.
   var guarda = document.createElement("style");

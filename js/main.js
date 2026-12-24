@@ -121,8 +121,8 @@ const CONFIG = {
       const err = document.getElementById(el.id + "-err");
       const msg = r === true ? "" : r;
       err.textContent = msg;
-      el.toggleAttribute("aria-invalid", !!msg);
-      if (msg) el.setAttribute("aria-describedby", err.id); else el.removeAttribute("aria-describedby");
+      if (msg) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", err.id); }
+      else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
       return !msg;
     };
     form.addEventListener("focusin", () => track("formulario_iniciado", { form_id: "imersao_workshop" }), { once: true });
@@ -130,9 +130,11 @@ const CONFIG = {
 
     // origem do lead (cookies do código de monitoramento do RD), como na LP do RD
     const cookie = n => (document.cookie.match("(^|;)\\s*" + n + "=([^;]*)") || [])[2] || "";
+    // cookie malformado não pode travar o envio
+    const decodificar = v => { try { return decodeURIComponent(v); } catch { return ""; } };
     const preencherOrigem = () => {
-      form.elements.traffic_source.value = decodeURIComponent(cookie("__trf.src"));
-      form.elements.c_utmz.value = decodeURIComponent(cookie("__utmz"));
+      form.elements.traffic_source.value = decodificar(cookie("__trf.src"));
+      form.elements.c_utmz.value = decodificar(cookie("__utmz"));
       try { form.elements.client_tracking_id.value = JSON.parse(decodeURIComponent(cookie("rdtrk"))).id || ""; } catch (e) {}
     };
 

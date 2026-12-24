@@ -76,6 +76,14 @@ const CONFIG = {
     }
   });
 
+  /* ---------- WhatsApp: acrescenta fonte e campanha do anúncio à origem da mensagem ---------- */
+  const utm = new URLSearchParams(location.search);
+  const campanha = ["utm_source", "utm_campaign"].map(k => (utm.get(k) || "").slice(0, 60)).filter(Boolean).join(" / ");
+  if (campanha) $$("a[data-wa]").forEach(a => {
+    const [base, texto] = a.href.split("?text=");
+    a.href = base + "?text=" + encodeURIComponent(decodeURIComponent(texto).replace(/\)$/, () => " / " + campanha + ")"));
+  });
+
   /* ---------- Pré-inscrição: envia para a conversão "workshop" do RD Station ---------- */
   (() => {
     const form = document.getElementById("lead-form");
@@ -168,7 +176,7 @@ const CONFIG = {
       setTimeout(() => {
         if (terminou) return;
         enviando = false; btn.disabled = false; btn.textContent = "Enviar pré-inscrição";
-        formErr.innerHTML = 'Não conseguimos confirmar o envio. Tente de novo ou faça sua pré-inscrição pelo <a href="https://wa.me/5543988355056" target="_blank" rel="noopener">WhatsApp</a>.';
+        formErr.innerHTML = 'Não conseguimos confirmar o envio. Tente de novo ou faça sua pré-inscrição pelo <a href="https://wa.me/554391007361?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano.%0A%28Origem%3A%20Site%20da%20Imers%C3%A3o%29" target="_blank" rel="noopener">WhatsApp</a>.';
       }, 15000);
     });
   })();

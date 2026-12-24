@@ -69,7 +69,7 @@ window.CONSENTIMENTO = {
     caixa.className = "ck"; caixa.setAttribute("role", "dialog"); caixa.setAttribute("aria-label", "Preferências de cookies"); caixa.setAttribute("aria-describedby", "ck-t"); caixa.tabIndex = -1; caixa.setAttribute("data-lenis-prevent", "");
     caixa.style.setProperty("--ck", cor);
     // texto fixo, sem dados do visitante
-    caixa.innerHTML = '<p id="ck-t">Usamos cookies do Google, da Meta e do RD Station para medir visitas e anúncios, se você permitir. <a target="_blank" rel="noopener">Saiba mais</a></p>' +
+    caixa.innerHTML = '<p id="ck-t">Com a sua permissão, usamos cookies para medir visitas e anúncios. <a target="_blank" rel="noopener">Saiba mais</a></p>' +
       '<div class="ck__o" id="ck-o" hidden>' +
       '<label><input type="checkbox" checked disabled><span><b>Necessários</b><small>Página e formulário de pré-inscrição.</small></span></label>' +
       '<label><input type="checkbox" id="ck-m"><span><b>Medição</b><small>Google Analytics e RD Station</small></span></label>' +

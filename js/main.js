@@ -7,7 +7,7 @@ const CONFIG = {
   links: {
     checkout:  { url: "", sameTab: true },  // Lastlink: link do checkout. Vazio = botões de compra inativos
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
-    contato:   { url: "https://wa.me/5511985320039", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
+    contato:   { url: "https://wa.me/554391007361?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano.%0A%28Origem%3A%20Site%20da%20Imers%C3%A3o%29", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {

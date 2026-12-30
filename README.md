@@ -1,6 +1,6 @@
 # Workshop do Mogno Africano · LP
 
-Landing page da Imersão do investimento em Mogno Africano (IBF), edição de 06/03/2027.
+Landing page da Imersão do investimento em Mogno Africano (IBF), edição de 17/09/2027.
 Site estático, sem build e sem dependências: HTML, CSS e JS puros.
 
 ```

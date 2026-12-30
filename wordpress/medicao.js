@@ -9,8 +9,8 @@ window.IBF_MEDICAO = {
   rd: "https://d335luupugsy2.cloudfront.net/js/loader-scripts/4fccbb86-3234-4930-8ae4-4da2dcea557e-loader.js",  // só na LP
   // botão flutuante da LP: mesmo número da Floresta Modelo, com mensagem e origem próprias
   whatsapp: "554391007361",
-  mensagem: "Olá! Tenho interesse na inscrição da Imersão do Investimento em Mogno Africano.",
-  origem: "Site da Imersão"
+  mensagem: "Olá! Tenho interesse na inscrição do Workshop do Mogno Africano.",
+  origem: "Site do Workshop"
 };
 window.CONSENTIMENTO = {
   politica: "https://workshopmognoafricano.org.br/politicas-de-privacidade-workshop/",

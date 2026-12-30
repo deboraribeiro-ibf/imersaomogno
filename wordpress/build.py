@@ -127,7 +127,7 @@ ver = re.search(r"css/styles\.css\?v=(\d+)", src).group(1)
 fonts = re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">', src).group(1)
 
 html = f"""<!-- =====================================================================
-  LP Imersão do Investimento em Mogno Africano: versão para WordPress
+  LP Workshop do Mogno Africano: versão para WordPress
   Cole TUDO num bloco "HTML personalizado", numa página com modelo em branco
   ou de largura total. Estilos, scripts e imagens vêm do GitHub:
   {BASE}

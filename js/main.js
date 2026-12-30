@@ -7,7 +7,7 @@ const CONFIG = {
   links: {
     checkout:  { url: "", sameTab: true },  // Lastlink: link do checkout. Vazio = botões de compra inativos
     simulacao: { url: "https://ibflorestas.com.br/simulador-workshop/", fallback: "#inscricao" },  // simulador no site do IBF
-    contato:   { url: "https://wa.me/554391007361?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano.%0A%28Origem%3A%20Site%20da%20Imers%C3%A3o%29", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
+    contato:   { url: "https://wa.me/554391007361?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Workshop%20do%20Mogno%20Africano.%0A%28Origem%3A%20Site%20do%20Workshop%29", fallback: "#duvidas" } // WhatsApp de dúvidas gerais
   },
   // IDs dos vídeos no YouTube (só o ID, ex.: "dQw4w9WgXcQ")
   videos: {
@@ -176,7 +176,7 @@ const CONFIG = {
       setTimeout(() => {
         if (terminou) return;
         enviando = false; btn.disabled = false; btn.textContent = "Enviar pré-inscrição";
-        formErr.innerHTML = 'Não conseguimos confirmar o envio. Tente de novo ou faça sua pré-inscrição pelo <a href="https://wa.me/554391007361?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20na%20Imers%C3%A3o%20do%20Investimento%20em%20Mogno%20Africano.%0A%28Origem%3A%20Site%20da%20Imers%C3%A3o%29" target="_blank" rel="noopener">WhatsApp</a>.';
+        formErr.innerHTML = 'Não conseguimos confirmar o envio. Tente de novo ou faça sua pré-inscrição pelo <a href="https://wa.me/554391007361?text=Ol%C3%A1!%20Quero%20fazer%20minha%20pr%C3%A9-inscri%C3%A7%C3%A3o%20no%20Workshop%20do%20Mogno%20Africano.%0A%28Origem%3A%20Site%20do%20Workshop%29" target="_blank" rel="noopener">WhatsApp</a>.';
       }, 15000);
     });
   })();

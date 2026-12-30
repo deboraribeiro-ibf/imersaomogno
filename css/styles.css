@@ -6,7 +6,7 @@
 /* ---------- Tokens ---------- */
 :root{
   /* Paleta (proposta visual: azul-marinho + vermelho da marca) */
-  /* Brandbook "Imersão do Investimento em Mogno Africano": preto + azul-marinho; vermelho e verde complementares */
+  /* Identidade visual da LP: preto + azul-marinho; vermelho e verde complementares */
   --navy:#22243D;          /* fundo das seções escuras e cabeçalho */
   --navy-2:#0B0A00;        /* preto da marca: rodapé */
   --navy-3:#3A3D5C;        /* placeholders de vídeo sobre fundo escuro */
@@ -138,7 +138,7 @@ strong,b{font-weight:700}
 .stat__lbl{display:block;margin-top:10px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2)}
 .section--stats{padding-block:clamp(48px, 7vw, 80px)}
 
-/* ---------- Sobre a imersão ---------- */
+/* ---------- Sobre o workshop ---------- */
 .split{display:grid;gap:clamp(32px, 5vw, 64px);align-items:center}
 @media (min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
 .split__media img,.split__media .ph{border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover;width:100%}
@@ -276,7 +276,7 @@ strong,b{font-weight:700}
 @media (min-width:900px){.editions{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .editions .btn{margin-top:28px}
 
-/* Transição Workshop → Imersão */
+/* Faixa das edições anteriores */
 .legacy{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--linha-clara)}
 .legacy picture{flex:none}
 .legacy img{height:40px;width:auto;max-width:none}

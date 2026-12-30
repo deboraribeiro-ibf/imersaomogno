@@ -1,4 +1,4 @@
-/* Carregador da LP da Imersão para o WordPress.
+/* Carregador da LP do Workshop do Mogno Africano para o WordPress.
    No WordPress, um bloco "HTML personalizado" com só isto:
      <div id="imersao-lp-root"></div>
      <script src="https://deboraribeiro-ibf.github.io/imersaomogno/wordpress/embed.js"></script>
@@ -36,7 +36,7 @@
 
   function falhou() {
     root.innerHTML = '<p style="padding:48px 24px;text-align:center;color:#fff;font:16px/1.5 sans-serif">' +
-      'Não foi possível carregar a página agora. <a style="color:#fff" href="' + BASE + '">Abrir a página da Imersão</a></p>';
+      'Não foi possível carregar a página agora. <a style="color:#fff" href="' + BASE + '">Abrir a página do Workshop</a></p>';
   }
   // Só carrega arquivos destas origens. Qualquer outro endereço no conteúdo é ignorado.
   var PERMITIDOS = [BASE, "https://fonts.googleapis.com/", "https://d335luupugsy2.cloudfront.net/js/loader-scripts/"];

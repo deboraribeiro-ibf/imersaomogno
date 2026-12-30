@@ -1,4 +1,4 @@
-# LP da Imersão no WordPress
+# LP do Workshop do Mogno Africano no WordPress
 
 ## Jeito recomendado: carregador (2 linhas)
 
@@ -26,7 +26,7 @@ feitos no GitHub chegam ao WordPress sozinhos. Mudança de **texto** pede colar 
 
 ## Passo a passo
 
-1. **Páginas › Adicionar nova**. Título: `Imersão do Investimento em Mogno Africano`.
+1. **Páginas › Adicionar nova**. Título: `Workshop do Mogno Africano`.
 2. Em **Modelo** (barra lateral), escolha a opção sem cabeçalho e rodapé do tema. O nome varia:
    "Página em branco", "Canvas", "Largura total" ou "Sem título".
 3. Adicione um bloco **HTML personalizado** e cole todo o conteúdo de `pagina-imersao.html`.
